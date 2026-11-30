@@ -1,0 +1,10 @@
+name = "target_ramsey_formal"
+version = "1.0.0"
+defaultTargets = ["FixedProfile", "Bowtie"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "FixedProfile"
+
+[[lean_lib]]
+name = "Bowtie"
