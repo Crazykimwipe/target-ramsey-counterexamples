@@ -28,6 +28,8 @@ We find the same prescribed profile in every colouring of $K_{10}$. In the diagr
 
 The search finds and checks a chain on 274,666 of the 274,668 nine-vertex graphs, identifying colourings that differ by a vertex relabelling. Any extension of one of these graphs inherits its chain. For each of the other two representatives we check all $2^9=512$ ways to colour the edges to one extra vertex. This exhausts every ten-vertex colouring. A separate direct test finds a monochromatic bowtie on every nine-vertex graph. Two blue cliques of order four with red crossing edges avoid a bowtie on eight vertices. [Bowtie checker](bowtie.mjs) · [Independent catalogue audit](catalogue.mjs)
 
+A second proof of the upper bound starts with any monochromatic bowtie on ten vertices. Set its centre aside. On the other nine vertices only two disjoint edges have been used. A local check shows that every colouring of this smaller host supplies the five-edge link. Elementary edge counts then supply the four shorter links. This proof runs without a graph catalogue. [Short proof and local verification](five-edge-certificates/bowtie-upper.md)
+
 ## Why the example is smallest
 
 Chartrand and Zhang give equality for every target on at most four edges, for the matching of five edges, and for $K_4$. We check the remaining five-edge targets, allowing disconnected ones. This excludes every smaller edge count. A graph on at most four vertices either has at most five edges or is $K_4$, which excludes every smaller vertex count. All graphs here are finite, simple, undirected and have no isolated vertices. [Chartrand–Zhang, Theorems 1.4–1.5 and Section 4](https://combinatorialpress.com/jcmcc-articles/volume-131/target-ramsey-numbers-in-graphs/)
