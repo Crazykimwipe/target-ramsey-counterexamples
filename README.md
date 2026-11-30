@@ -43,6 +43,8 @@ Every positive witness is checked edge by edge on the original graph6 string, in
 
 For the three nonbipartite graphs, two blue copies of $K_4$ with all crossing edges red show $R(G)\ge9$. Each is connected (on five vertices a disconnected isolate-free graph has at most four edges). The bipartite case is $K_{2,3}$: on nine vertices use a $3\times3$ array and colour pairs sharing a row or column red. In the red graph, each pair has at most two common neighbours. The blue graph is isomorphic to the red graph by the invertible change of coordinates $(x,y)\mapsto(x+y,x-y)$ modulo three. This colouring avoids a monochromatic $K_{2,3}$. [Five target shapes](uniqueness.mjs) · [Banner verification](profiles/README.md)
 
+One can also see the shape classification by hand. Every such five-vertex, six-edge graph is connected and has two distinct simple cycles. If it contains a five-cycle, its sixth edge is a chord that creates a four-cycle. If it has no four-cycle, both cycles must therefore be triangles. Two triangles sharing an edge also create a four-cycle. So they share exactly one vertex and use all six edges, giving the bowtie. Every other case has a four-cycle, and connectivity gives an edge from the fifth vertex to this cycle, forming a spanning banner.
+
 ## Reproduce
 
 For a quick independent check of the five-edge minimum, run `node five-edge-certificates/five.mjs`. It builds its own catalogue and checks local constraints for the four-edge link without downloading graph data. The accompanying argument extends the resulting placements to full chains. [Independent proof and certificates](five-edge-certificates/)
