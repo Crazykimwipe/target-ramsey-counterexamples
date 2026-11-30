@@ -3,7 +3,6 @@ message: "Please cite this version when using the result or its verification."
 title: "A smallest counterexample for target Ramsey numbers"
 authors:
   - name: Crazykimwipe
-version: 2.0.0
-doi: 10.5281/zenodo.24685981
+version: 2.1.0
 date-released: 2026-11-30
 repository-code: "https://github.com/Crazykimwipe/domino-target-ramsey"

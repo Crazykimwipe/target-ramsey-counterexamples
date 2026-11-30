@@ -30,6 +30,8 @@ The search finds and checks a chain on 274,666 of the 274,668 nine-vertex graphs
 
 A second proof of the upper bound starts with any monochromatic bowtie on ten vertices. Set its centre aside. On the other nine vertices only two disjoint edges have been used. A local check shows that every colouring of this smaller host supplies the five-edge link. Elementary edge counts then supply the four shorter links. This proof runs without a graph catalogue. [Short proof and local verification](five-edge-certificates/bowtie-upper.md)
 
+The local upper-bound lemma is also proved in Lean 4.19.0. Its statement quantifies over every edge colouring. A binary decision tree has 3,938 leaves; each leaf supplies an actual five-vertex placement. Lean proves that the checker implies the theorem, and verifies the tree by kernel reduction using `decide`. [Upper-bound theorem and Lean reproduction](five-edge-certificates/upper-formal/)
+
 ## Why the example is smallest
 
 Chartrand and Zhang give equality for every target on at most four edges, for the matching of five edges, and for $K_4$. We check the remaining five-edge targets, allowing disconnected ones. This excludes every smaller edge count. A graph on at most four vertices either has at most five edges or is $K_4$, which excludes every smaller vertex count. All graphs here are finite, simple, undirected and have no isolated vertices. [Chartrand–Zhang, Theorems 1.4–1.5 and Section 4](https://combinatorialpress.com/jcmcc-articles/volume-131/target-ramsey-numbers-in-graphs/)

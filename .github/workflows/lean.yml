@@ -1,4 +1,4 @@
-name: Verify the two Ramsey obstructions in Lean
+name: Verify Ramsey obstructions and the local upper bound in Lean
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -16,3 +16,10 @@ jobs:
       - name: Check the bowtie colouring and the fixed-profile obstruction
         working-directory: formal
         run: lake build
+      - name: Regenerate and kernel-check the five-edge placement certificate
+        working-directory: five-edge-certificates/upper-formal
+        run: |
+          node generate.mjs
+          git diff --exit-code -- HostCertificate.lean
+          lean -o HostProof.olean HostProof.lean
+          LEAN_PATH=. lean -DwarningAsError=true HostCertificate.lean
