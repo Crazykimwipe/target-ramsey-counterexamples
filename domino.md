@@ -47,7 +47,7 @@ node catalogue.mjs graph9.g6
 node chains.mjs graph9.g6
 ```
 
-In Windows PowerShell use `curl.exe` in the first line. The downloaded input has SHA-256 `839f67ecc73b1f539128694badebe27adf4f0fb1ee6d0663b7ad9868100d5123`. As an alternative, generate all graphs locally with `geng -q 9 > graph9.g6` from nauty. Both checkers accept arbitrary record order and vertex labels. [McKay's graph catalogue](https://users.cecs.anu.edu.au/~bdm/data/graphs.html) · [nauty](https://pallini.di.uniroma1.it/) · [Public test runs](https://github.com/Crazykimwipe/domino-target-ramsey/actions)
+In Windows PowerShell use `curl.exe` in the first line. The downloaded input has SHA-256 `839f67ecc73b1f539128694badebe27adf4f0fb1ee6d0663b7ad9868100d5123`. As an alternative, generate all graphs locally with `geng -q 9 > graph9.g6` from nauty. Both checkers accept arbitrary record order and vertex labels. [McKay's graph catalogue](https://users.cecs.anu.edu.au/~bdm/data/graphs.html) · [nauty](https://pallini.di.uniroma1.it/) · [Public test runs](https://github.com/Crazykimwipe/target-ramsey-counterexamples/actions)
 
 ## Attribution
 

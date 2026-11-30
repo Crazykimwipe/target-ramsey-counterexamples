@@ -1,8 +1,8 @@
 # Smallest counterexamples for target Ramsey numbers
 
-**Among square grids, the first gap occurs at 3×3.** On twelve vertices every red–blue colouring contains a monochromatic 3×3 grid. On thirteen vertices a chain ending in that grid can still fail. Two independent enumerations prove the ordinary threshold of twelve. The degree argument also gives an eventual gap for the whole family of two-row ladders. [Grid proof and reproducible code](square-grids/) · [一般向けの日本語版](square-grids/README.ja.md)
-
 **The bowtie has ordinary Ramsey number 9 and target Ramsey number 10. Every graph with fewer than five vertices or fewer than six edges has equal ordinary and target Ramsey numbers. The bowtie is the unique counterexample with five vertices and six edges, up to isomorphism.**
+
+**Among square grids, the first gap occurs at 3×3.** On twelve vertices every red–blue colouring contains a monochromatic 3×3 grid. On thirteen vertices a chain ending in that grid can still fail. Two independent enumerations prove the ordinary threshold of twelve. The degree argument also gives an eventual gap for the whole family of two-row ladders. [Grid proof and reproducible code](square-grids/) · [格子の日本語版](square-grids/README.ja.md)
 
 三角形2個が1頂点を共有した「蝶ネクタイ」が最小反例です。同じ色の蝶ネクタイを必ず見つけるには9頂点で足ります。辺を使い回さずに、辺数が1本から6本までの単色図形を順に並べ、最後を蝶ネクタイにするには10頂点必要です。小さい図形は、次の図形の一部と同じ形にします。
 
@@ -66,7 +66,7 @@ node uniqueness.mjs
 node profiles/banner.mjs
 ```
 
-In Windows PowerShell use `curl.exe`. The reference file has SHA-256 `839f67ecc73b1f539128694badebe27adf4f0fb1ee6d0663b7ad9868100d5123`. A locally generated `geng -q 9 > graph9.g6` works too. The catalogue audit and mathematical statements are invariant under changing vertex labels. The number of witnesses is invariant for a fixed profile and complete search. [McKay's graph catalogue](https://users.cecs.anu.edu.au/~bdm/data/graphs.html) · [nauty](https://pallini.di.uniroma1.it/) · [Public CI](https://github.com/Crazykimwipe/domino-target-ramsey/actions)
+In Windows PowerShell use `curl.exe`. The reference file has SHA-256 `839f67ecc73b1f539128694badebe27adf4f0fb1ee6d0663b7ad9868100d5123`. A locally generated `geng -q 9 > graph9.g6` works too. The catalogue audit and mathematical statements are invariant under changing vertex labels. The number of witnesses is invariant for a fixed profile and complete search. [McKay's graph catalogue](https://users.cecs.anu.edu.au/~bdm/data/graphs.html) · [nauty](https://pallini.di.uniroma1.it/) · [Public CI](https://github.com/Crazykimwipe/target-ramsey-counterexamples/actions)
 
 ## Fixed profiles and earlier results
 

@@ -23,7 +23,7 @@ $$D^2n^2-q\big[(n-r)(n-r-1)+Dr(Dr+1)\big]
 
 Both terms on the right are nonnegative. Combining with (1) proves the theorem. For a particular small target, checking all integer $r$ in (1) can be sharper. For the three-by-three grid, $(m,D,n,r)=(12,4,13,1)$ gives $156>152$, proving $TR\ge14$.
 
-The earlier domino note used the same colouring with the blue clique size fixed at $m$. Its degree argument yielded an additive improvement of order $\sqrt m$ at fixed $D$. Allowing the blue clique size to vary gives the linear surplus above. [Earlier construction](https://github.com/Crazykimwipe/domino-target-ramsey/blob/v1.0.0/README.md#why-eight-vertices-can-fail)
+The earlier domino note used the same colouring with the blue clique size fixed at $m$. Its degree argument yielded an additive improvement of order $\sqrt m$ at fixed $D$. Allowing the blue clique size to vary gives the linear surplus above. [Earlier construction](https://github.com/Crazykimwipe/target-ramsey-counterexamples/blob/v1.0.0/README.md#why-eight-vertices-can-fail)
 
 ## All sufficiently long ladders
 
