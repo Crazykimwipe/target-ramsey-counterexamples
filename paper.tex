@@ -341,7 +341,7 @@ Since $D \ge 1$, $r \ge 0$, and $0 \le s < q$, both terms on the right-hand side
 \end{proof}
 
 \begin{remark}
-For small targets, choosing $r$ directly in~\eqref{eq:capacity} can beat~\eqref{eq:deg-bound}. For $\Gamma_3$ ($m=12$, $D=4$), testing $n=13$ and $r=1$ in~\eqref{eq:capacity} gives $156 \le 132 + 20 = 152$, recovering $\TR(\Gamma_3) \ge 14$, whereas~\eqref{eq:deg-bound} yields only $\TR(\Gamma_3) \ge 13$.
+For small targets, choosing $r$ directly in~\eqref{eq:capacity} can beat~\eqref{eq:deg-bound}. For $\Gamma_3$ ($m=12$, $D=4$), $n=13$ violates~\eqref{eq:capacity} at $r=1$, since $156 > 132 + 20 = 152$. This gives $\TR(\Gamma_3) \ge 14$, whereas~\eqref{eq:deg-bound} yields only $\TR(\Gamma_3) \ge 13$.
 \end{remark}
 
 \begin{proof}[Proof of Corollary~\ref{cor:ladders-grids}]
@@ -362,55 +362,15 @@ Mota, S\'ark\"ozy, Schacht, and Taraz~\cite[Corollary~1.4]{MotaSarkozySchachtTar
 \end{proof}
 
 %======================================================================
-\section{Formal Verification, Reproducibility, and Disclosures}
+\section{Verification and reproducibility}
 \label{sec:repro}
 
-\subsection{Scope of Lean~4.19.0 formalization}
+Lean~4.19.0 checks the obstruction on nine vertices in Proposition~\ref{prop:bowtie-lower} and the finite lemma used for the upper bound. For Lemma~\ref{lem:host-T}, the kernel checks a decision tree with $3{,}938$ leaves, each exhibiting a monochromatic triangle with a two-edge tail. The degree calculation is also formalized under the packing hypotheses of Section~\ref{sec:degree}.
 
-All Lean files in the archived release~\cite{TargetRamseyV3} target Lean~4.19.0 using only the standard library (no \texttt{mathlib}) and depend solely on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The formalization covers the following components:
-\begin{itemize}\sloppy
-  \item \texttt{formal/Bowtie.lean} (\texttt{no\_disjoint\_bowtie\_and\_deletion}): quantifies over all injective placements $f, g : \mathrm{Fin}\,5 \to \mathrm{Fin}\,9$, all edge-deletion indices $d : \mathrm{Fin}\,6$, and both colours for each copy in the $5+4$ colouring of $K_9$, proving that the $6+5$ edges cannot be pairwise distinct. This formally verifies Proposition~\ref{prop:bowtie-lower}.
-  \item \texttt{HostProof.lean} and \texttt{HostCertificate.lean}: verify Lemma~\ref{lem:host-T}; the theorem \texttt{forcesTriangleWithTail} quantifies over all functions $\mathrm{colour} : \mathrm{Edge} \to \mathrm{Bool}$ and proves by kernel reduction (\texttt{decide}) over a $3{,}938$-leaf decision tree that $K_9 - 2K_2$ contains a monochromatic copy of~$T$. The remaining steps of Proposition~\ref{prop:bowtie-upper} are the edge-count arguments in Section~\ref{sec:bowtie}.
-  \item \texttt{formal/DegreeBound.lean}: formally verifies~\eqref{eq:capacity}, \eqref{eq:identity}, \eqref{eq:deg-bound}, and the obstruction at $(m,D,r,b) = (12,4,1,12)$ (theorems \texttt{capacity}, \texttt{identity}, \texttt{degree\_lower\_bound}, \texttt{grid13\_obstruction}) within a packing model (\texttt{structure Packing}) in which each red link has one bucket per distinguished vertex of size at most $D$, red-link sizes are distinct, blue edges lie in the complementary clique, and the total edge count is $m(m+1)/2$. Passing from a Ramsey chain to such a packing (by assigning each red edge to one of its endpoints in $U$) is carried out mathematically outside Lean.
-  \item \texttt{formal/FixedProfile.lean}: an auxiliary formalization included in the release, showing that no prescribed two-edge link works universally on $K_{m+1}$ when $m \ge 3$ (which, together with edge counting for smaller orders, gives $\TR(\mathcal{H}) \ge m+2$ for every prescribed profile $\mathcal{H}$ of length $m \ge 3$).
-\end{itemize}
-The exhaustive enumerations for $\R(\Gamma_3) = 12$ (Proposition~\ref{prop:grid-upper}) and the $24$ residual-host checks for five-edge minimality (Proposition~\ref{prop:five-edges}) are verified by standalone public programs rather than inside Lean.
+The archive~\cite{TargetRamseyV3} contains the certificates for the five-edge classification, both enumerators for the $3\times3$ grid, and the $4{,}518$ critical colourings on eleven vertices. Its README gives the reproduction commands and tool versions.
 
-\subsection{Code, data availability, and reproduction commands}
-
-All source code, certificates, critical-graph data, and Lean proofs are archived on Zenodo and hosted on GitHub under release \texttt{v3.0.0}~\cite{TargetRamseyV3} (DOI: \href{https://doi.org/10.5281/zenodo.24687470}{\texttt{10.5281/zenodo.24687470}}, repository: \url{https://github.com/Crazykimwipe/target-ramsey-counterexamples}). Earlier versioned releases for the six-vertex ladder (\texttt{v1.0.0}~\cite{TargetRamseyV1}, DOI: \texttt{10.5281/zenodo.24684735}) and the bowtie (\texttt{v2.1.0}~\cite{TargetRamseyV21}, DOI: \texttt{10.5281/zenodo.24686238}) remain archived separately. Public continuous-integration logs for \texttt{v3.0.0} are linked in the repository release notes.
-
-With Node.js, a C++17 compiler, and Lean~4.19.0 installed, the standalone checks below run offline; \texttt{check-nauty.sh} downloads the pinned \texttt{nauty} source archive before building the second enumerator.
-\begin{center}
-\small
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.50\linewidth}X@{}}
-\toprule
-Command (from repository root unless noted) & Verified output / role \\
-\midrule
-\texttt{node five-edge-certificates/five.mjs} & Covers all $26$ five-edge targets ($24$ residual-host + $2$ prior). \\
-\texttt{node five-edge-certificates/bowtie-upper.mjs} & Verifies Lemma~\ref{lem:host-T} ($5{,}540$ copies of $T$ in $K_9 - 2K_2$). \\
-\texttt{node uniqueness.mjs} & Verifies the $5$ graphs of $(v,e)=(5,6)$; $4$ contain the banner. \\
-\texttt{node square-grids/check-degree.mjs} & Verifies~\eqref{eq:identity} in $\mathbb{Z}[D,r,s]$ and $76 < 78$ on $K_{13}$. \\
-\texttt{g++ -O3 -std=c++17 enumerate.cpp -o enumerate}\newline\texttt{./enumerate} & (In \texttt{square-grids/}) Outputs Table~\ref{tab:grid-counts}, ending at \texttt{12 0}. \\
-\texttt{bash check-nauty.sh} & (In \texttt{square-grids/}) Independent \texttt{nauty} 2.9.3 + Hall check ($71{,}790$; $55{,}158$; $4{,}518$; $0$). \\
-\texttt{lake build} & (In \texttt{formal/}) Builds \texttt{Bowtie}, \texttt{DegreeBound}, and \texttt{FixedProfile}. \\
-\texttt{node generate.mjs}\newline\texttt{lean -o HostProof.olean HostProof.lean}\newline\texttt{LEAN\_PATH=. lean -DwarningAsError=true HostCertificate.lean} & (In \texttt{five-edge-certificates/upper-formal/}) Rebuilds and kernel-checks Lemma~\ref{lem:host-T}. \\
-\bottomrule
-\end{tabularx}
-\end{center}
-
-For the optional catalogue checks, download McKay's \href{https://users.cecs.anu.edu.au/~bdm/data/graph9.g6}{\texttt{graph9.g6}} to the repository root (its SHA-256 digest is listed in the repository \texttt{README.md}) and run:
-\begin{verbatim}
-node catalogue.mjs graph9.g6
-node bowtie.mjs graph9.g6
-node five-edges.mjs graph9.g6
-\end{verbatim}
-
-\subsection{Prior work and AI assistance disclosure}
-
-The existence of connected counterexamples to $\TR(G) = \R(G)$ and the eventual separation for large square grids are due to Lecomte~\cite{Lecomte2026}; the ordinary Ramsey value $\R(B)=9$ was established by Burr~\cite{Burr1983} and also follows from Lin and Li's fan theorem~\cite{LinLi2009}; and equality for targets of at most four edges, $K_4$, $5K_2$, and the banner is due to Chartrand and Zhang~\cite{ChartrandZhang2026BICA,ChartrandZhang2026JCMCC}. To the author's knowledge, the finite minimality results (Theorems~\ref{thm:bowtie} and~\ref{thm:grid}) and the bounded-degree lower bound and its corollaries (Theorem~\ref{thm:degree} and Corollary~\ref{cor:ladders-grids}) are new.
-
-\textbf{Acknowledgments and AI assistance.} Naoki Yoshida (GitHub handle \texttt{Crazykimwipe}) directed the project and published the accompanying code and formalizations. Claude Code (Opus~5.5) proposed studying the six-vertex ladder and the banner. OpenAI Codex contributed to finding the bowtie obstruction, developing the minimality and grid proofs, implementing the verification programs and Lean~4.19.0 formalizations, and revising the manuscript. Neon assisted with drafting, checking primary sources, and typesetting, Claude Sonnet~5.5 reviewed an earlier draft, and Gemini assisted with final copyediting.
+\paragraph{Acknowledgments.}
+The author used AI tools to explore constructions, develop proofs and verification code, and draft, review, and edit the manuscript. The author is responsible for the proofs, code, and text.
 
 \bibliographystyle{plain}
 \bibliography{references}

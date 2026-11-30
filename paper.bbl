@@ -23,34 +23,6 @@ Gary Chartrand and Ping Zhang.
 \newblock DOI:
   \href{https://doi.org/10.61091/jcmcc131-17}{10.61091/jcmcc131-17}.
 
-\bibitem{TargetRamseyV21}
-{Crazykimwipe}.
-\newblock A smallest counterexample for target {R}amsey numbers.
-\newblock Zenodo, DOI:
-  \href{https://doi.org/10.5281/zenodo.24686238}{10.5281/zenodo.24686238},
-  2026.
-\newblock GitHub release \texttt{v2.1.0}:
-  \url{https://github.com/Crazykimwipe/target-ramsey-counterexamples/releases/tag/v2.1.0}.
-
-\bibitem{TargetRamseyV3}
-{Crazykimwipe}.
-\newblock Smallest counterexamples for target {R}amsey numbers: the bowtie and
-  the square grid.
-\newblock Zenodo, DOI:
-  \href{https://doi.org/10.5281/zenodo.24687470}{10.5281/zenodo.24687470},
-  2026.
-\newblock GitHub release \texttt{v3.0.0}:
-  \url{https://github.com/Crazykimwipe/target-ramsey-counterexamples/releases/tag/v3.0.0}.
-
-\bibitem{TargetRamseyV1}
-{Crazykimwipe}.
-\newblock The target {R}amsey number of the six-vertex ladder.
-\newblock Zenodo, DOI:
-  \href{https://doi.org/10.5281/zenodo.24684735}{10.5281/zenodo.24684735},
-  2026.
-\newblock GitHub release \texttt{v1.0.0}:
-  \url{https://github.com/Crazykimwipe/target-ramsey-counterexamples/releases/tag/v1.0.0}.
-
 \bibitem{ErdosGallai1959}
 Paul Erd{\H{o}}s and Tibor Gallai.
 \newblock On maximal paths and circuits of graphs.
@@ -93,5 +65,15 @@ Guilherme~Oliveira Mota, G{\'a}bor~N. S{\'a}rk{\"o}zy, Mathias Schacht, and
 \newblock DOI:
   \href{https://doi.org/10.1016/j.ejc.2015.02.018}{10.1016/j.ejc.2015.02.018};
   \href{https://arxiv.org/abs/1602.05972}{arXiv:1602.05972}.
+
+\bibitem{TargetRamseyV3}
+{N. Yoshida (Crazykimwipe)}.
+\newblock Smallest counterexamples for target {R}amsey numbers: the bowtie and
+  the square grid.
+\newblock Zenodo, DOI:
+  \href{https://doi.org/10.5281/zenodo.24687470}{10.5281/zenodo.24687470},
+  2026.
+\newblock GitHub release \texttt{v3.0.0}:
+  \url{https://github.com/Crazykimwipe/target-ramsey-counterexamples/releases/tag/v3.0.0}.
 
 \end{thebibliography}
