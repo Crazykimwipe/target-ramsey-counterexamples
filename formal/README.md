@@ -1,4 +1,6 @@
-# Two Ramsey obstructions in Lean
+# Target Ramsey obstructions in Lean
+
+**Grids and bounded-degree targets.** `DegreeBound.lean` verifies the red and blue link capacities in a packing model, their optimization and the numerical contradiction for the 3×3 grid on thirteen vertices. The accompanying proof derives the packing from the graph colouring. The ordinary threshold twelve is verified by the two exhaustive graph programs. [Lean proof](DegreeBound.lean) · [General inequality](../square-grids/degree-bound.md) · [Grid enumerations](../square-grids/)
 
 From this directory, with Elan installed, run
 

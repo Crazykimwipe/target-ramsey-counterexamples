@@ -1,12 +1,12 @@
 {
-  "title": "A smallest counterexample for target Ramsey numbers",
-  "description": "The bowtie has R=9 and TR=10. It uniquely realizes the simultaneous minimum of five vertices and six edges in Lecomte's minimal-counterexample question. Includes proofs, finite verification, fixed-profile results and the earlier six-vertex ladder.",
+  "title": "Smallest counterexamples for target Ramsey numbers: the bowtie and the square grid",
+  "description": "The first square grid with a strict gap is the three-by-three grid. Its ordinary diagonal Ramsey number is 12 and its target Ramsey number is at least 14. Two exhaustive enumerations, a general degree bound and its ladder consequences accompany the earlier bowtie minimality proof.",
   "creators": [
     {
       "name": "Crazykimwipe"
     }
   ],
-  "version": "2.1.0",
+  "version": "3.0.0",
   "upload_type": "software",
   "access_right": "open",
   "license": "other-closed"

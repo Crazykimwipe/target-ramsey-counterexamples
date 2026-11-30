@@ -1,4 +1,6 @@
-# A smallest counterexample for target Ramsey numbers
+# Smallest counterexamples for target Ramsey numbers
+
+**Among square grids, the first gap occurs at 3×3.** On twelve vertices every red–blue colouring contains a monochromatic 3×3 grid. On thirteen vertices a chain ending in that grid can still fail. Two independent enumerations prove the ordinary threshold of twelve. The degree argument also gives an eventual gap for the whole family of two-row ladders. [Grid proof and reproducible code](square-grids/) · [一般向けの日本語版](square-grids/README.ja.md)
 
 **The bowtie has ordinary Ramsey number 9 and target Ramsey number 10. Every graph with fewer than five vertices or fewer than six edges has equal ordinary and target Ramsey numbers. The bowtie is the unique counterexample with five vertices and six edges, up to isomorphism.**
 
@@ -12,7 +14,7 @@
 3 ─ 4
 ```
 
-Chartrand and Zhang asked if these two numbers could differ. Lecomte established that infinitely many connected graphs exhibit a gap, and in Remark 14 asked for the smallest counterexample by vertex count or edge count. The same graph attains both minima. The least *square grid* with a gap is a separate question and remains open here. [Original question](https://bica.the-ica.org/Volumes/107/Reprints/Problem_1-Reprint.pdf) · [Lecomte, Remark 14](https://arxiv.org/abs/2608.06446)
+Chartrand and Zhang asked if these two numbers could differ. Lecomte established that infinitely many connected graphs exhibit a gap, and in Remark 14 asked for the smallest counterexample by vertex count or edge count. The same graph attains both minima. For square grids, the first strict gap occurs at side length three: the ordinary number is 12 and the target number is at least 14. The grid result has two independent exhaustive proofs. [Square grids and ladders](square-grids/) [Original question](https://bica.the-ica.org/Volumes/107/Reprints/Problem_1-Reprint.pdf) · [Lecomte, Remark 14](https://arxiv.org/abs/2608.06446)
 
 [日本語で証明を読む](README.ja.md)
 

@@ -1,0 +1,25 @@
+name: Verify the first square grid
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  standalone:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: square-grids
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enumerate from one vertex
+        run: |
+          g++ -O3 -std=c++17 enumerate.cpp -o enumerate
+          ./enumerate > counts.txt
+          cat counts.txt
+          diff -u expected.txt counts.txt
+          node check-degree.mjs
+  nauty:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hall tests with canonical augmentation
+        run: bash square-grids/check-nauty.sh
