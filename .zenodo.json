@@ -1,12 +1,12 @@
 {
-  "title": "The target Ramsey number of the six-vertex ladder",
-  "description": "Exact ordinary and target Ramsey numbers of the domino, with a general degree obstruction and exhaustive, independently checkable finite verification.",
+  "title": "A smallest counterexample for target Ramsey numbers",
+  "description": "The bowtie has R=9 and TR=10. It uniquely realizes the simultaneous minimum of five vertices and six edges in Lecomte's minimal-counterexample question. Includes proofs, finite verification, fixed-profile results and the earlier six-vertex ladder.",
   "creators": [
     {
       "name": "Crazykimwipe"
     }
   ],
-  "version": "1.0.0",
+  "version": "2.0.0",
   "upload_type": "software",
   "access_right": "open",
   "license": "other-closed"

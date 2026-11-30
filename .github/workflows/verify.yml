@@ -1,4 +1,4 @@
-name: Verify the domino Ramsey numbers
+name: Verify the minimum target Ramsey counterexample
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -20,3 +20,13 @@ jobs:
         run: node catalogue.mjs graph9.g6
       - name: Verify seven links in every colouring
         run: node chains.mjs graph9.g6
+      - name: Certify the exact bowtie numbers
+        run: node bowtie.mjs graph9.g6
+      - name: Exclude all smaller targets
+        run: |
+          node five-edges.mjs graph9.g6
+          node five-edge-certificates/five.mjs
+      - name: Verify uniqueness and prescribed profiles
+        run: |
+          node uniqueness.mjs
+          node profiles/banner.mjs
