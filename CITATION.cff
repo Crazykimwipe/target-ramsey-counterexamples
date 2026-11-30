@@ -4,5 +4,6 @@ title: "The target Ramsey number of the six-vertex ladder"
 authors:
   - name: Crazykimwipe
 version: 1.0.0
+doi: 10.5281/zenodo.24684735
 date-released: 2026-11-30
 repository-code: "https://github.com/Crazykimwipe/domino-target-ramsey"
