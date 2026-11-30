@@ -1,0 +1,22 @@
+name: Verify the domino Ramsey numbers
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ordinary Ramsey number
+        run: node ordinary.mjs
+      - name: Obtain graph catalogue
+        run: |
+          curl --fail --location --retry 3 https://users.cecs.anu.edu.au/~bdm/data/graph9.g6 -o graph9.g6
+          echo '839f67ecc73b1f539128694badebe27adf4f0fb1ee6d0663b7ad9868100d5123  graph9.g6' | sha256sum -c -
+      - name: Prove coverage of all graph isomorphism classes
+        run: node catalogue.mjs graph9.g6
+      - name: Verify seven links in every colouring
+        run: node chains.mjs graph9.g6
