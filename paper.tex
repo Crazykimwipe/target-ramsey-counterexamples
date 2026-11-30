@@ -11,23 +11,22 @@
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{hyperref}
-\IfFileExists{hyperxmp.sty}{%
-  \usepackage{hyperxmp}%
-  \hypersetup{keeppdfinfo,pdfcontacturl={https://orcid.org/0009-0004-1743-1701}}%
-}{}
+\usepackage{hyperxmp}
 
 \definecolor{accent}{RGB}{24,72,128}
 \hypersetup{
+  keeppdfinfo,
   colorlinks=true,
   linkcolor=accent,
   citecolor=accent,
   urlcolor=accent,
   pdftitle={Smallest Counterexamples for Target Ramsey Numbers},
-  pdfauthor={Naoki Yoshida}
+  pdfauthor={Naoki Yoshida},
+  pdfcontacturl={https://orcid.org/0009-0004-1743-1701}
 }
 
-\setlength{\parskip}{3pt plus 1pt}
-\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -42,7 +41,7 @@
 \DeclareMathOperator{\R}{R}
 \newcommand{\boxprod}{\mathbin{\square}}
 
-\title{Smallest Counterexamples for Target Ramsey Numbers}
+\title{\textbf{Smallest Counterexamples for Target Ramsey Numbers}}
 \author{%
   Naoki Yoshida\\
   \normalsize Independent researcher%
@@ -53,9 +52,9 @@
 \maketitle
 
 \begin{abstract}
-Chartrand and Zhang defined the target Ramsey number $\TR(G)$ of an isolate-free graph $G$ as the least integer $n$ such that every red--blue edge-colouring of $K_n$ contains a sequence of pairwise edge-disjoint monochromatic subgraphs $G_1, G_2, \dots, G_m$ ($m = e(G)$) with $e(G_i) = i$, $G_i$ isomorphic to a subgraph of $G_{i+1}$ for $1 \le i < m$, and $G_m \cong G$. Clearly $\TR(G) \ge \R(G)$, where $\R(G)$ is the ordinary diagonal Ramsey number. Lecomte recently proved that infinitely many connected graphs satisfy $\TR(G) > \R(G)$, including all sufficiently large square grids $\Gamma_t = P_t \boxprod P_t$, and asked in Remarks~5 and~14 of his paper for the smallest counterexample by order or size and for the smallest side length $t$ with $\TR(\Gamma_t) > \R(\Gamma_t)$.
+Chartrand and Zhang introduced the target Ramsey number $\TR(G)$ of an isolate-free graph $G$ as the least integer $n$ such that every red--blue edge-colouring of $K_n$ contains pairwise edge-disjoint monochromatic subgraphs $G_1, G_2, \dots, G_m$ ($m = e(G)$) with $e(G_i) = i$, $G_i$ isomorphic to a subgraph of $G_{i+1}$ for $1 \le i < m$, and $G_m \cong G$. Always $\TR(G) \ge \R(G)$, where $\R(G)$ is the ordinary diagonal Ramsey number. Lecomte recently proved that infinitely many connected graphs satisfy $\TR(G) > \R(G)$, including all sufficiently large square grids $\Gamma_t = P_t \boxprod P_t$, and asked in Remarks~5 and~14 of his paper for the smallest counterexample by order or size and for the smallest side length $t$ with $\TR(\Gamma_t) > \R(\Gamma_t)$.
 
-We resolve both questions. First, the bowtie $B$ (two triangles sharing one vertex) satisfies $\R(B) = 9$ and $\TR(B) = 10$; every isolate-free graph with at most four vertices or at most five edges (connected or disconnected) satisfies $\TR(G) = \R(G)$, and among graphs with five vertices and six edges, $B$ is the unique graph with $\TR(G) > \R(G)$ up to isomorphism. Second, among square grids $\Gamma_t$ ($t \ge 2$), the smallest $t$ with $\TR(\Gamma_t) > \R(\Gamma_t)$ is $t = 3$: we have $\R(\Gamma_2) = \TR(\Gamma_2) = 6$, whereas $\R(\Gamma_3) = 12$ and $\TR(\Gamma_3) \ge 14$. The computed bound $\R(\Gamma_3) = 12$ already separates $\TR(\Gamma_3)$ from $\R(\Gamma_3)$ via the edge-counting bound $\TR(\Gamma_3) \ge 13$, and a short cut-colouring argument raises the lower bound to~$14$. Reproducible finite computations establish $\R(\Gamma_3) \le 12$ and the five-edge cases not covered by earlier work, while Lean~4.19.0 verifies the local lemma used for $\TR(B) \le 10$ and parts of the lower-bound arguments. Finally, we prove $D^2 \TR(G)^2 \ge (D^2+1)m(m+1)$ for every target of size $m$ and maximum degree at most $D$, which shows that every sufficiently long two-row ladder $L_t = P_2 \boxprod P_t$ satisfies $\TR(L_t) > \R(L_t)$ and improves the asymptotic ratio lower bound for square grids from $4/3$ to $\sqrt{17}/3$.
+We resolve both questions. First, the bowtie $B$ (two triangles sharing one vertex) satisfies $\R(B) = 9$ and $\TR(B) = 10$; every isolate-free graph with at most four vertices or at most five edges (connected or disconnected) satisfies $\TR(G) = \R(G)$, and among graphs with five vertices and six edges, $B$ is the unique counterexample up to isomorphism. Second, among square grids $\Gamma_t$ ($t \ge 2$), the smallest side length with a strict gap is $t = 3$: we have $\R(\Gamma_2) = \TR(\Gamma_2) = 6$, whereas $\R(\Gamma_3) = 12$ and $\TR(\Gamma_3) \ge 14$. The finite case checks for five-edge targets and for $\R(\Gamma_3) \le 12$ are carried out by reproducible computations, and the local lemma for $\TR(B) \le 10$ together with parts of the lower-bound arguments are verified in Lean~4.19.0. Finally, we prove a bounded-degree lower bound $D^2 \TR(G)^2 \ge (D^2+1)m(m+1)$ for targets of size $m$ and maximum degree at most $D$, which shows that every sufficiently long two-row ladder $L_t = P_2 \boxprod P_t$ satisfies $\TR(L_t) > \R(L_t)$ and improves the asymptotic ratio lower bound for square grids from $4/3$ to $\sqrt{17}/3$.
 
 \medskip
 \noindent\textbf{Keywords:} Ramsey number, target Ramsey number, Ramsey chain, bowtie graph, grid graph, bounded maximum degree.
@@ -67,7 +66,7 @@ We resolve both questions. First, the bowtie $B$ (two triangles sharing one vert
 \section{Introduction}
 \label{sec:intro}
 
-All graphs considered in this note are finite, simple, and undirected. For a graph $G$, we write $v(G) = |V(G)|$, $e(G) = |E(G)|$, and $\Delta(G)$ for its order, size, and maximum degree, respectively, and $P_k$ for the path on $k$ vertices. A graph is \emph{isolate-free} if it has no vertex of degree~$0$; every target graph is assumed to have at least one edge. Throughout, a \emph{red--blue colouring} of $K_n$ is a $2$-colouring of $E(K_n)$, and $\R(G)$ denotes the ordinary diagonal Ramsey number of $G$, namely the least integer $n$ such that every red--blue colouring of $K_n$ contains a monochromatic subgraph isomorphic to~$G$.
+All graphs in this note are finite, simple, and undirected. For a graph $G$, we write $v(G) = |V(G)|$, $e(G) = |E(G)|$, and $\Delta(G)$ for its order, size, and maximum degree, respectively, and $P_k$ for the path on $k$ vertices. A graph is \emph{isolate-free} if it has no vertex of degree~$0$; all target graphs are assumed to have at least one edge. Throughout, a \emph{red--blue colouring} of $K_n$ is a $2$-colouring of $E(K_n)$, and $\R(G)$ denotes the ordinary diagonal Ramsey number of $G$, the least integer $n$ such that every red--blue colouring of $K_n$ contains a monochromatic copy of~$G$.
 
 Chartrand and Zhang~\cite{ChartrandZhang2026BICA,ChartrandZhang2026JCMCC} introduced the following variant.
 
@@ -76,25 +75,25 @@ Let $G$ be an isolate-free graph with $m = e(G) \ge 1$ edges. A \emph{Ramsey cha
 \[
   e(G_i) = i \; (1 \le i \le m), \quad G_i \text{ is isomorphic to a subgraph of } G_{i+1} \; (1 \le i < m), \quad G_m \cong G.
 \]
-The subgraphs $G_1,\dots,G_m$ are the \emph{links} of the chain. Distinct links may share vertices and may have the same or opposite colours, and the inclusions $G_i \hookrightarrow G_{i+1}$ are ordinary (not necessarily induced) subgraph embeddings. The \emph{target Ramsey number} $\TR(G)$ is the least positive integer $n$ such that every red--blue colouring of $K_n$ contains a Ramsey chain with target~$G$.
+The subgraphs $G_1,\dots,G_m$ are the \emph{links} of the chain. Distinct links may share vertices and may have the same or opposite colours, and the subgraph embeddings $G_i \hookrightarrow G_{i+1}$ are ordinary (not necessarily induced) subgraph embeddings. The \emph{target Ramsey number} $\TR(G)$ is the least positive integer $n$ such that every red--blue colouring of $K_n$ contains a Ramsey chain with target~$G$.
 \end{definition}
 
-Chartrand and Zhang~\cite{ChartrandZhang2026JCMCC} proved that $\TR(G)$ exists for every isolate-free graph $G$ and satisfies both $\TR(G) \ge \R(G)$ (since $G_m \cong G$) and the edge-counting bound $\TR(G) \ge e(G)+1$ (since the links use $1 + 2 + \dots + m = \binom{m+1}{2}$ distinct edges). They also studied \emph{prescribed ascending profiles} $\mathcal{H} = (H_1,\dots,H_m)$ with $e(H_i)=i$, $H_i \hookrightarrow H_{i+1}$, and $H_m \cong G$, where $\TR(\mathcal{H})$ is the least $n$ forcing a chain with $G_i \cong H_i$ for every~$i$; clearly $\TR(\mathcal{H}) \ge \TR(G)$. Having verified $\TR(G) = \R(G)$ for all small graphs they examined, they asked whether there exists an isolate-free graph $G$ with $\TR(G) > \R(G)$~\cite{ChartrandZhang2026BICA,ChartrandZhang2026JCMCC}.
+Chartrand and Zhang~\cite{ChartrandZhang2026JCMCC} showed that $\TR(G)$ exists for every isolate-free graph $G$ and satisfies both $\TR(G) \ge \R(G)$ (since $G_m$ is itself a monochromatic copy of~$G$) and the edge-counting bound $\TR(G) \ge e(G)+1$ (since the links use $1 + 2 + \dots + m = \binom{m+1}{2}$ distinct edges). They also considered a \emph{prescribed ascending profile} $\mathcal{H} = (H_1,\dots,H_m)$ with $e(H_i)=i$, $H_i \hookrightarrow H_{i+1}$, and $H_m \cong G$, defining $\TR(\mathcal{H})$ as the least $n$ forcing a chain with $G_i \cong H_i$ for each~$i$; clearly $\TR(\mathcal{H}) \ge \TR(G)$. Having found $\TR(G) = \R(G)$ for all small graphs they examined, they asked whether any isolate-free graph $G$ satisfies $\TR(G) > \R(G)$~\cite{ChartrandZhang2026BICA,ChartrandZhang2026JCMCC}.
 
-Lecomte~\cite{Lecomte2026} answered this question affirmatively. Combining the edge-counting bound $\TR(\Gamma_t) \ge 2t(t-1)+1$ with the asymptotic Ramsey theorem $\R(\Gamma_t) = (3/2 + o(1))t^2$ of Mota, S\'ark\"ozy, Schacht, and Taraz~\cite{MotaSarkozySchachtTaraz2015}, he proved that the square grid $\Gamma_t = P_t \boxprod P_t$ satisfies $\TR(\Gamma_t) > \R(\Gamma_t)$ for all sufficiently large~$t$, and gave a second disconnected family using multiple copies. Because both arguments are asymptotic, Lecomte left open two finite minimality questions~\cite[Remarks~5 and~14]{Lecomte2026}: determining the smallest counterexample (by order or by size), and determining the smallest $t$ for which $\TR(\Gamma_t) > \R(\Gamma_t)$.
+Lecomte~\cite{Lecomte2026} answered this question affirmatively. Combining the edge-counting bound $\TR(\Gamma_t) \ge 2t(t-1)+1$ with the asymptotic result $\R(\Gamma_t) = (3/2 + o(1))t^2$ of Mota, S\'ark\"ozy, Schacht, and Taraz~\cite{MotaSarkozySchachtTaraz2015}, he proved that the square grid $\Gamma_t = P_t \boxprod P_t$ satisfies $\TR(\Gamma_t) > \R(\Gamma_t)$ for all sufficiently large~$t$, and gave a second, disconnected family formed by disjoint copies of a fixed graph. Because both arguments are asymptotic, Lecomte left open two finite minimality questions~\cite[Remarks~5 and~14]{Lecomte2026}: determining the smallest counterexample by order or by size, and determining the smallest $t$ for which $\TR(\Gamma_t) > \R(\Gamma_t)$.
 
-We resolve both questions here. Let $B$ denote the \emph{bowtie} (the $2$-fan $F_2$), consisting of two triangles sharing a single vertex.
+We resolve both questions here. Let $B$ denote the \emph{bowtie} (also called the $2$-fan $F_2$), consisting of two triangles sharing a single vertex.
 
 \begin{theorem}[Smallest counterexample]
 \label{thm:bowtie}
 For the bowtie $B$, we have $\R(B) = 9$ and $\TR(B) = 10$. Moreover:
 \begin{enumerate}
-  \item Every isolate-free graph $G$ with $v(G) \le 4$ or $e(G) \le 5$ (connected or disconnected) satisfies $\TR(G) = \R(G)$.
+  \item Every isolate-free graph $G$ with $v(G) \le 4$ or $e(G) \le 5$ (whether connected or disconnected) satisfies $\TR(G) = \R(G)$.
   \item Among isolate-free graphs with $v(G) = 5$ and $e(G) = 6$, the bowtie $B$ is the unique graph satisfying $\TR(G) > \R(G)$, up to isomorphism.
 \end{enumerate}
 \end{theorem}
 
-Thus $B$ simultaneously attains the minimum order ($5$) and minimum size ($6$) of a counterexample to $\TR(G) = \R(G)$. We do not claim that $B$ is the only six-edge counterexample across all vertex counts.
+Thus $B$ simultaneously attains the minimum order ($5$) and minimum size ($6$) among all counterexamples to $\TR(G) = \R(G)$. Part~(2) leaves open whether there are six-edge counterexamples on more than five vertices.
 
 \begin{theorem}[First square grid]
 \label{thm:grid}
@@ -104,7 +103,7 @@ Let $\Gamma_t = P_t \boxprod P_t$ for $t \ge 2$. The least integer $t \ge 2$ wit
 \]
 \end{theorem}
 
-The exact value of $\TR(\Gamma_3)$ remains open. The cut colouring used to prove $\TR(\Gamma_3) \ge 14$ yields a finite capacity inequality for every bounded-degree target, whose optimization gives the following general bound.
+The exact value of $\TR(\Gamma_3)$ remains open. Generalizing the cut colouring that gives $\TR(\Gamma_3) \ge 14$ yields a finite capacity inequality for bounded-degree targets, whose optimization gives the following bound.
 
 \begin{theorem}[Bounded-degree lower bound]
 \label{thm:degree}
@@ -119,7 +118,7 @@ The sharpest bound from~\eqref{eq:deg-bound} is obtained at $D = \Delta(G)$.
 \begin{corollary}
 \label{cor:ladders-grids}
 \begin{enumerate}
-  \item For the two-row ladder $L_t = P_2 \boxprod P_t$,
+  \item For the two-row ladder $L_t = P_2 \boxprod P_t$, we have
   \[
     \liminf_{t \to \infty} \frac{\TR(L_t)}{\R(L_t)} \ge \frac{\sqrt{10}}{3} > 1,
   \]
@@ -135,13 +134,13 @@ The sharpest bound from~\eqref{eq:deg-bound} is obtained at $D = \Delta(G)$.
 \label{fig:targets}
 \end{figure}
 
-Section~\ref{sec:bowtie} proves Theorem~\ref{thm:bowtie}, Section~\ref{sec:grid} proves Theorem~\ref{thm:grid}, and Section~\ref{sec:degree} proves Theorem~\ref{thm:degree} and Corollary~\ref{cor:ladders-grids}. Section~\ref{sec:repro} records the scope of the Lean~4.19.0 formalizations, reproduction commands, archival DOIs, and acknowledgments.
+In Section~\ref{sec:bowtie} we prove Theorem~\ref{thm:bowtie}. Section~\ref{sec:grid} establishes Theorem~\ref{thm:grid}, combining elementary lower bounds for $\R(\Gamma_3) \ge 12$ and $\TR(\Gamma_3) \ge 14$ with two independent enumerations proving $\R(\Gamma_3) \le 12$. Section~\ref{sec:degree} proves Theorem~\ref{thm:degree} and Corollary~\ref{cor:ladders-grids}. Finally, Section~\ref{sec:repro} summarizes the Lean~4.19.0 formalizations, reproduction commands, and archival links.
 
 %======================================================================
 \section{The Bowtie: Exact Value, Minimality, and Uniqueness}
 \label{sec:bowtie}
 
-Throughout this section, let $B$ be the bowtie on vertices $\{0,1,2,3,4\}$ with triangles $012$ and $034$ (Figure~\ref{fig:targets}(a)). For fans $F_n = K_1 + nK_2$, Lin and Li~\cite{LinLi2009} proved $\R(F_2, F_n) = 4n+1$ for $n \ge 2$; taking $n=2$ recovers $\R(B) = 9$, which was already included in Burr's classification of diagonal Ramsey numbers for graphs with at most six edges~\cite{Burr1983} and is also confirmed by our checks below. On $K_8$, two blue copies of $K_4$ with all crossing edges red avoid~$B$.
+Throughout this section, let $B$ be the bowtie on vertices $\{0,1,2,3,4\}$ with triangles $012$ and $034$ (Figure~\ref{fig:targets}(a)). For fans $F_n = K_1 + nK_2$, Lin and Li~\cite{LinLi2009} proved $\R(F_2, F_n) = 4n+1$ for $n \ge 2$; taking $n=2$ gives $\R(B) = 9$, a value already included in Burr's classification of graphs with at most six edges~\cite{Burr1983} and independently confirmed by our enumerations below. (For the lower bound on $K_8$, two blue copies of $K_4$ with all crossing edges red avoid~$B$.)
 
 \subsection{Lower bound: \texorpdfstring{$\TR(B) \ge 10$}{TR(B) >= 10}}
 
@@ -151,16 +150,16 @@ $\TR(B) \ge 10$.
 \end{proposition}
 
 \begin{proof}
-Partition $V(K_9)$ into sets $A$ and $C$ with $|A| = 5$ and $|C| = 4$. Colour every edge within $A$ or within $C$ blue, and colour every edge between $A$ and $C$ red.
+Partition $V(K_9)$ into sets $A$ and $C$ with $|A| = 5$ and $|C| = 4$. Colour every edge within $A$ or within $C$ blue, and every edge between $A$ and $C$ red.
 
-Deleting any single edge from $B$ leaves the other triangle intact, preserves connectivity, and leaves no isolated vertex. Hence both $B$ and every five-edge subgraph of $B$ are connected, have five vertices, and contain a triangle.
+Because $B$ consists of two edge-disjoint triangles sharing one vertex, deleting any single edge leaves the other triangle intact, preserves connectivity, and leaves no isolated vertex. Hence both $B$ and every five-edge subgraph of $B$ are connected, have five vertices, and contain a triangle.
 
-In our colouring of $K_9$, the red subgraph $K_{5,4}$ is triangle-free, so the terminal link $G_6 \cong B$ and its predecessor $G_5$ in any Ramsey chain with target $B$ must both be blue. The blue subgraph is $K_5 \sqcup K_4$. Because $G_6$ and $G_5$ are connected and have five vertices, neither can meet the $K_4$ component, so both must lie inside the blue $K_5$ on~$A$. However, $G_6$ and $G_5$ are edge-disjoint and require $6 + 5 = 11$ edges, whereas $e(K_5) = 10$, a contradiction. Thus $\TR(B) \ge 10$.
+In this colouring of $K_9$, the red subgraph is the complete bipartite graph $K_{5,4}$, which is triangle-free. Thus both the terminal link $G_6 \cong B$ and its predecessor $G_5$ in any Ramsey chain with target $B$ must be blue. The blue subgraph is $K_5 \sqcup K_4$. Since $G_6$ and $G_5$ are connected and have five vertices, neither can intersect the $K_4$ component, so both lie inside the blue $K_5$ on~$A$. However, $G_6$ and $G_5$ are edge-disjoint and require $6 + 5 = 11$ edges, whereas $e(K_5) = 10$, a contradiction. Therefore $\TR(B) \ge 10$.
 \end{proof}
 
 \subsection{Upper bound: \texorpdfstring{$\TR(B) \le 10$}{TR(B) <= 10}}
 
-Let $T = B - \{04\}$ be the five-edge graph formed by a triangle with a path of length~$2$ attached at one triangle vertex (Figure~\ref{fig:targets}(b)). We prove the stronger prescribed-profile bound $\TR(K_2, P_3, P_4, P_5, T, B) = 10$.
+Let $T = B - \{04\}$ be the five-edge graph formed by a triangle with a path of length~$2$ attached at one vertex (Figure~\ref{fig:targets}(b)). We prove the stronger prescribed-profile bound $\TR(K_2, P_3, P_4, P_5, T, B) = 10$.
 
 \begin{lemma}
 \label{lem:host-T}
@@ -170,8 +169,8 @@ Let $H = K_9 - 2K_2$ be the graph obtained from $K_9$ by deleting two vertex-dis
 \begin{proof}[Verification]
 We establish Lemma~\ref{lem:host-T} by two independent methods in~\cite{TargetRamseyV3}:
 \begin{enumerate}
-  \item \emph{Backtracking search} (\texttt{five-edge-certificates/bowtie-upper.mjs}): Fix $V(H) = \{0,\dots,8\}$ with deleted edges $01$ and $23$. The verifier enumerates all $5{,}540$ distinct copies of $T$ in $H$ and searches for a $2$-colouring making every copy bichromatic, using unit propagation (when four edges of a copy share a colour, the fifth is forced to the opposite colour) and binary branching. Every branch reaches a contradiction.
-  \item \emph{Kernel-checked Lean~4.19.0 certificate} (\texttt{five-edge-certificates/upper-formal/}): A generator emits a binary decision tree of $3{,}937$ internal edge-query nodes and $3{,}938$ leaves, each leaf specifying five distinct vertices in $\{0,\dots,8\}$ forming a copy of $T$ avoiding $\{01, 23\}$ and a colour $c \in \{\mathrm{true}, \mathrm{false}\}$. By structural induction on the tree, \texttt{HostProof.lean} proves that if the Boolean checker \texttt{check} accepts a tree, then every function $\mathrm{colour} : \mathrm{Edge} \to \mathrm{Bool}$ admits a valid monochromatic copy of~$T$. The file \texttt{HostCertificate.lean} then proves \texttt{check certificate [] [] = true} by Lean's kernel reduction (\texttt{decide}), yielding the universally quantified theorem \texttt{forcesTriangleWithTail}.
+  \item \emph{Direct backtracking verifier} (\texttt{five-edge-certificates/bowtie-upper.mjs}): Fix $V(H) = \{0,\dots,8\}$ with deleted edges $01$ and $23$. The program enumerates all $5{,}540$ distinct copies of $T$ in $H$ and searches for a $2$-colouring that leaves every copy bichromatic, using unit propagation (when four edges of a copy share a colour, the fifth is forced to the opposite colour) and binary branching. Every branch terminates in a contradiction.
+  \item \emph{Kernel-checked Lean~4.19.0 certificate} (\texttt{five-edge-certificates/upper-formal/}): A generator produces a binary decision tree with $3{,}937$ internal edge-query nodes and $3{,}938$ leaves, where each leaf specifies five distinct vertices in $\{0,\dots,8\}$ forming a copy of $T$ avoiding $\{01, 23\}$ and a colour $c \in \{\mathrm{true}, \mathrm{false}\}$. The file \texttt{HostProof.lean} proves by structural induction on the tree that if the Boolean checker \texttt{check} accepts a tree, then every function $\mathrm{colour} : \mathrm{Edge} \to \mathrm{Bool}$ admits a valid monochromatic placement of~$T$. The file \texttt{HostCertificate.lean} then verifies \texttt{check certificate [] [] = true} by Lean's kernel reduction (\texttt{decide}), yielding the universally quantified theorem \texttt{forcesTriangleWithTail}.
 \end{enumerate}
 \end{proof}
 
@@ -181,20 +180,20 @@ Every red--blue colouring of $K_{10}$ contains a Ramsey chain realizing the prof
 \end{proposition}
 
 \begin{proof}
-Fix any red--blue colouring of $K_{10}$. Since $\R(B) = 9 < 10$~\cite{Burr1983,LinLi2009}, there is a monochromatic copy $G_6 \cong B$; reserve its six edges. Removing the degree-$4$ hub of $G_6$ leaves nine vertices in which the only reserved edges are the two edges opposite the hub in the two triangles of $G_6$, forming a $2K_2$ matching. By Lemma~\ref{lem:host-T}, the unreserved subgraph $K_9 - 2K_2$ contains a monochromatic copy $G_5 \cong T$, edge-disjoint from $G_6$. Reserve the five edges of $G_5$. Note that $T \subset B$ and $P_5 \subset T$ (deleting edge $01$ from $T$ leaves the spanning path $1\text{--}2\text{--}0\text{--}3\text{--}4$).
+Fix any red--blue colouring of $K_{10}$. Since $\R(B) = 9 < 10$~\cite{LinLi2009}, there is a monochromatic copy $G_6 \cong B$; reserve its six edges. Remove the central vertex (of degree~$4$ in $G_6$) from $K_{10}$. On the remaining nine vertices, the only reserved edges are the two edges opposite the hub in the two triangles of $G_6$, which form a $2K_2$ matching. By Lemma~\ref{lem:host-T}, the unreserved subgraph $K_9 - 2K_2$ contains a monochromatic copy $G_5 \cong T$, edge-disjoint from $G_6$. Reserve the five edges of $G_5$. Note that $T \subset B$ and $P_5 \subset T$ (deleting $01$ from $T$ leaves the spanning path $1\text{--}2\text{--}0\text{--}3\text{--}4$).
 
-Returning to all ten vertices, $45 - 11 = 34$ edges remain unreserved, so some colour has at least $17$ unreserved edges. By the path extremal theorem of Erd\H{o}s and Gallai~\cite{ErdosGallai1959}, any $v$-vertex graph with more than $\frac{3}{2}v$ edges contains $P_5$; here $17 > 15 = \frac{3}{2}\cdot 10$. Indeed, repeatedly deleting vertices of degree at most~$1$ preserves $e > \frac{3}{2}v$, so some remaining component has $e' > \frac{3}{2}v'$, minimum degree at least~$2$, and $v' \ge 5$ (since $\binom{v'}{2} \le \frac{3}{2}v'$ for $v' \le 4$). If a longest path $Q$ in this component had at most $4$ vertices, its endpoints would have all their neighbours on $Q$: a $3$-vertex longest path closes into a triangle, while a $4$-vertex longest path closes into a $C_4$ (directly if its endpoints are adjacent, and otherwise because both endpoints are adjacent to both interior vertices). Connectivity then supplies an edge from outside $Q$ to this cycle, extending $Q$ to a longer path, a contradiction. Hence the majority colour contains an unreserved copy $G_4 \cong P_5$.
+Returning to all ten vertices, $45 - 11 = 34$ edges remain unreserved, so at least $17$ unreserved edges have the same colour. By the path extremal theorem of Erd\H{o}s and Gallai~\cite{ErdosGallai1959}, any $v$-vertex graph with more than $\frac{3}{2}v$ edges contains $P_5$; here $17 > 15 = \frac{3}{2} \cdot 10$. For completeness, we include a short proof: repeatedly delete vertices of degree at most~$1$ (each deletion preserves $e > \frac{3}{2}v$). Summing over components, some remaining component has $e' > \frac{3}{2}v'$ and minimum degree at least~$2$. This component satisfies $v' \ge 5$, since $\binom{v'}{2} \le \frac{3}{2}v'$ for $v' \le 4$. Because the minimum degree is at least~$2$, a longest path $Q$ in this component has at least $3$ vertices, and all neighbours of its endpoints lie on $Q$. If $v(Q) \le 4$, then $Q$ closes into a triangle when $v(Q) = 3$, and into a $C_4$ when $v(Q) = 4$ (directly if its endpoints are adjacent, and otherwise because both endpoints are adjacent to both interior vertices). Connectivity then supplies an edge from a vertex outside $Q$ to this cycle, extending $Q$ to a longer path, a contradiction. Hence the majority colour contains an unreserved copy $G_4 \cong P_5$.
 
-After reserving $G_4$, there remain $30$ unreserved edges, so some colour has at least $15$ edges. Any $P_4$-free graph has every nontrivial component equal to a star or a triangle, hence at most $v = 10 < 15$ edges, giving an unreserved monochromatic $G_3 \cong P_4$. After reserving $G_3$, there remain $27$ unreserved edges, so some colour has at least $14$ edges, exceeding the maximum matching size $5$ on $10$ vertices and giving an unreserved monochromatic $G_2 \cong P_3$. Any of the remaining $25$ unreserved edges gives $G_1 \cong K_2$.
+After reserving $G_4$, there remain $34 - 4 = 30$ unreserved edges, so one colour has at least $15$ edges. In any $P_4$-free graph every nontrivial component is a star or a triangle, so the number of edges is at most the number of vertices ($10 < 15$). Thus we obtain an unreserved monochromatic $G_3 \cong P_4$. After reserving $G_3$, there remain $27$ unreserved edges, so one colour has at least $14$ edges. Since a matching on $10$ vertices has at most $5 < 14$ edges, that colour contains an unreserved copy $G_2 \cong P_3$. Finally, any of the $25$ remaining unreserved edges gives $G_1 \cong K_2$.
 \end{proof}
 
-\begin{remark}[Catalogue check]
-As an independent check of $\TR(B) \le 10$~\cite{TargetRamseyV3}, \texttt{bowtie.mjs} reads Brendan McKay's catalogue \texttt{graph9.g6} of all $274{,}668$ unlabelled $9$-vertex graphs (audited for canonical distinctness and verified against Burnside's lemma by \texttt{catalogue.mjs}). It checks that every $9$-vertex colouring contains a monochromatic $B$ (confirming $\R(B) \le 9$), finds and edge-by-edge verifies a chain realizing $(K_2, P_3, P_4, P_5, T, B)$ on $274{,}666$ of the $274{,}668$ representatives, and for each of the remaining $2$ representatives tests all $2^9 = 512$ one-vertex extensions to $K_{10}$, finding a verified chain in all $1{,}024$ extensions.
+\begin{remark}[Independent catalogue verification]
+As an independent check of $\TR(B) \le 10$~\cite{TargetRamseyV3}, \texttt{bowtie.mjs} reads Brendan McKay's complete catalogue \texttt{graph9.g6} of all $274{,}668$ unlabelled graphs on $9$ vertices (independently checked for canonical distinctness and verified against Burnside's lemma by \texttt{catalogue.mjs}). It confirms that every $9$-vertex colouring contains a monochromatic $B$ (re-verifying $\R(B) \le 9$), finds and verifies edge by edge a chain realizing $(K_2, P_3, P_4, P_5, T, B)$ in $274{,}666$ of the $274{,}668$ graphs, and checks all $2^9 = 512$ one-vertex extensions of each of the remaining $2$ graphs to $K_{10}$, finding a verified chain in all $1{,}024$ extensions.
 \end{remark}
 
 \subsection{Minimality over all graphs with \texorpdfstring{$v(G) \le 4$ or $e(G) \le 5$}{v(G) <= 4 or e(G) <= 5}}
 
-Chartrand and Zhang~\cite[Theorems~1.4, 1.5, 2.2, 3.1, and Section~4]{ChartrandZhang2026JCMCC} proved $\TR(G) = \R(G)$ for every isolate-free graph $G$ with $e(G) \le 4$, for $K_4$, and for the matchings $kK_2$ with $2 \le k \le 5$. They also proved $\TR(G) = \R(G) = 6$ for the \emph{banner} (a $4$-cycle with one pendant edge)~\cite[pp.~28--30, Fig.~3]{ChartrandZhang2026BICA}. Since every isolate-free graph with $v(G) \le 4$ either has $e(G) \le 5$ or is $K_4$, proving $\TR(G) = \R(G)$ for all five-edge targets establishes part~(1) of Theorem~\ref{thm:bowtie}.
+Chartrand and Zhang~\cite[Theorems~1.4, 1.5, 2.2, 3.1, and Section~4]{ChartrandZhang2026JCMCC} proved $\TR(G) = \R(G)$ for every isolate-free graph $G$ with $e(G) \le 4$, for $K_4$, and for the matchings $kK_2$ with $2 \le k \le 5$. They also proved $\TR(G) = \R(G) = 6$ for the \emph{banner} (a $4$-cycle with one pendant edge)~\cite[pp.~28--30, Fig.~3]{ChartrandZhang2026BICA}. Since every isolate-free graph with $v(G) \le 4$ either has $e(G) \le 5$ or is $K_4$, proving $\TR(G) = \R(G)$ for all isolate-free graphs with $e(G) = 5$ establishes part~(1) of Theorem~\ref{thm:bowtie}.
 
 \begin{proposition}
 \label{prop:five-edges}
@@ -202,31 +201,31 @@ Every isolate-free graph $G$ with $e(G) = 5$ (connected or disconnected) satisfi
 \end{proposition}
 
 \begin{proof}
-Up to isomorphism, there are $26$ isolate-free graphs with $5$ edges (enumerated constructively from $K_2$ by iteratively adding one edge with $0, 1$, or $2$ new vertices and canonicalizing over all edge orderings and orientations in \texttt{five-edge-certificates/five.mjs}). Two of the $26$---the matching $5K_2$ and the banner---are already settled by Chartrand and Zhang~\cite{ChartrandZhang2026BICA,ChartrandZhang2026JCMCC}.
+Up to isomorphism, there are $26$ isolate-free graphs with $5$ edges (enumerated constructively from $K_2$ by iteratively adding one edge with $0, 1$, or $2$ new vertices and canonicalizing over all edge orderings and orientations in \texttt{five-edge-certificates/five.mjs}). Two of these---$5K_2$ and the banner---are already settled by Chartrand and Zhang~\cite{ChartrandZhang2026BICA,ChartrandZhang2026JCMCC}.
 
-For each of the remaining $24$ graphs $G$, the \href{https://github.com/Crazykimwipe/target-ramsey-counterexamples/blob/v3.0.0/five-edge-certificates/five-certificates.json}{certificate file} records:
+For each of the remaining $24$ graphs $G$, the \href{https://github.com/Crazykimwipe/target-ramsey-counterexamples/blob/v3.0.0/five-edge-certificates/five-certificates.json}{versioned certificate file} records the following data:
 \begin{enumerate}
-  \item an integer $n \in \{7, 8, 9, 10, 11, 12\}$ with $v(G) \le n$ and an explicit red--blue colouring of $K_{n-1}$ (two red cliques partitioning the vertices, a single red clique with all other edges blue, or the $3 \times 3$ rook graph on $K_9$) verified by exhaustive injective-embedding search to avoid a monochromatic $G$, proving $\R(G) \ge n$;
+  \item an integer $n \in \{7, 8, 9, 10, 11, 12\}$ and an explicit red--blue colouring of $K_{n-1}$ (two red cliques partitioning the vertices, a single red clique with all other edges blue, or the $3 \times 3$ rook graph on $K_9$) verified by exhaustive injective-embedding search to avoid a monochromatic $G$, proving $\R(G) \ge n$;
   \item a four-edge subgraph $F \subset G$ obtained by deleting one edge of $G$, and a vertex subset $S \subseteq \{0,\dots,n-1\}$ of size at most~$9$.
 \end{enumerate}
-Given any red--blue colouring of $K_{\R(G)}$, fix a monochromatic copy $G_5 \cong G$, extend its vertex set to $n$ vertices labelled to match the certificate, and reserve the five edges of $G_5$. The verifier \texttt{five.mjs} checks, by the same unit-propagation and branching routine used for Lemma~\ref{lem:host-T}, that every red--blue colouring of the complete graph on $S$ minus the reserved edges inside $S$ contains a monochromatic copy $G_4 \cong F$. Reserve the four edges of~$G_4$.
+In every case $v(G) \le n$. Given any red--blue colouring of $K_{\R(G)}$, fix a monochromatic copy $G_5 \cong G$, extend its vertex set to $n$ vertices labelled so that $G_5$ agrees with the certificate, and reserve the five edges of $G_5$. Using the same unit-propagation and branching routine as in Lemma~\ref{lem:host-T}, \texttt{five.mjs} verifies that every red--blue colouring of the complete graph on $S$ minus the reserved edges inside $S$ contains a monochromatic copy $G_4 \cong F$. Reserve the four edges of~$G_4$.
 
-The remaining three links follow uniformly:
+The remaining three links are constructed directly:
 \begin{itemize}
-  \item \emph{Case $n \ge 8$ ($22$ targets):} The verifier confirms that $F$ contains at least one of $T_3 \in \{P_4, K_{1,3}, P_3 \sqcup K_2\}$. Any graph $J$ on $n \ge 6$ vertices with $e(J) > n$ contains every such $T_3$:
+  \item \emph{Case $n \ge 8$ (22 targets):} The verifier confirms that $F$ contains at least one graph $T_3 \in \{P_4, K_{1,3}, P_3 \sqcup K_2\}$. We claim that any graph $J$ on $n \ge 6$ vertices with $e(J) > n$ contains every such $T_3$:
   \begin{itemize}
-    \item If $J$ is $K_{1,3}$-free, then $\Delta(J) \le 2$ and $e(J) \le n$.
-    \item If $J$ is $P_4$-free, every nontrivial component is a star or a triangle, so $e(J) \le n$.
-    \item If $J$ contains a $P_4$ ($u_1 u_2 u_3 u_4$) and avoids $P_3 \sqcup K_2$, then no edge has both endpoints outside $\{u_1,u_2,u_3,u_4\}$, no edge joins an outside vertex $w$ to $u_1$ or $u_4$ (else $w u_1$ is disjoint from $u_2 u_3 u_4$), and no edge joins $w$ to $u_2$ or $u_3$ (else $w u_2 u_1$ is disjoint from $u_3 u_4$). Thus all edges lie inside $\{u_1,u_2,u_3,u_4\}$, giving $e(J) \le 6 \le n$.
+    \item If $J$ is $K_{1,3}$-free, then $\Delta(J) \le 2$, so $e(J) \le n$.
+    \item If $J$ is $P_4$-free, every nontrivial component of $J$ is a star or a triangle, so $e(J) \le n$.
+    \item If $J$ contains a $P_4$ ($u_1 u_2 u_3 u_4$) and avoids $P_3 \sqcup K_2$, then no edge has both endpoints outside $\{u_1,u_2,u_3,u_4\}$, no edge joins an outside vertex $w$ to $u_1$ or $u_4$ (else $w u_1$ is disjoint from $u_2 u_3 u_4$), and no edge joins $w$ to $u_2$ or $u_3$ (else $w u_2 u_1$ is disjoint from $u_3 u_4$). Thus every edge lies inside $\{u_1,u_2,u_3,u_4\}$, giving $e(J) \le 6 \le n$.
   \end{itemize}
-  After reserving $G_5$ and $G_4$, there remain $\binom{n}{2} - 9 > 2n$ unreserved edges for $n \ge 8$, so some colour has more than $n$ edges and supplies $G_3 \cong T_3$.
-  \item \emph{Case $n = 7$ ($2$ targets, \texttt{E?bo} and \texttt{E?qo}):} In both cases $F$ is the $5$-vertex tree with degree sequence $(3,2,1,1,1)$, which contains all three graphs $P_4, K_{1,3}, P_3 \sqcup K_2$. After reserving $G_5$ and $G_4$, $\binom{7}{2} - 9 = 12$ edges remain, so some colour has at least $6$ edges. Since a matching on $7$ vertices has at most $3$ edges, that colour contains a $P_3$. At most $3$ edges lie on those three vertices, so another edge of that colour has an endpoint outside the $P_3$, forming $P_3 \sqcup K_2$ if disjoint, $K_{1,3}$ if incident to the centre, or $P_4$ if incident to an endpoint. In every case we obtain an unreserved monochromatic $G_3 \subset F$.
+  After reserving $G_5$ and $G_4$, there remain $\binom{n}{2} - 9 > 2n$ unreserved edges for $n \ge 8$, so one colour has more than $n$ edges and supplies $G_3 \cong T_3$.
+  \item \emph{Case $n = 7$ (2 targets, graph6 codes \texttt{E?bo} and \texttt{E?qo}):} In both cases $F$ is the $5$-vertex tree with degree sequence $(3,2,1,1,1)$, which contains all three graphs $P_4$, $K_{1,3}$, and $P_3 \sqcup K_2$. After reserving $G_5$ and $G_4$, $\binom{7}{2} - 9 = 12$ edges remain, so one colour has at least $6$ edges. Since a matching on $7$ vertices has at most $3$ edges, that colour contains a $P_3$. At most $3$ edges lie on those three vertices, so another edge of that colour has an endpoint outside the $P_3$; it forms $P_3 \sqcup K_2$ if disjoint, $K_{1,3}$ if incident to the centre, or $P_4$ if incident to an endpoint. In every case we obtain an unreserved monochromatic $G_3 \subset F$.
 \end{itemize}
-Every $T_3 \in \{P_4, K_{1,3}, P_3 \sqcup K_2\}$ contains $P_3$. After reserving $G_3$, there remain $\binom{n}{2} - 12 > 2\lfloor n/2 \rfloor$ unreserved edges for all $n \ge 7$, so one colour exceeds the maximum matching size $\lfloor n/2 \rfloor$ and supplies $G_2 \cong P_3$. Any remaining edge gives $G_1 \cong K_2$.
+Every $T_3 \in \{P_4, K_{1,3}, P_3 \sqcup K_2\}$ contains $P_3$. After reserving $G_3$, there remain $\binom{n}{2} - 12 > 2\lfloor n/2 \rfloor$ unreserved edges for all $n \ge 7$, so one colour exceeds the maximum matching size $\lfloor n/2 \rfloor$ and supplies $G_2 \cong P_3$. Any remaining unreserved edge supplies $G_1 \cong K_2$.
 \end{proof}
 
 \begin{remark}
-A second verifier, \texttt{five-edges.mjs}~\cite{TargetRamseyV3}, handles $5K_2$ by~\cite[Theorem~1.5]{ChartrandZhang2026JCMCC} and checks the remaining $25$ targets directly over \texttt{graph9.g6} (and its sub-catalogues for $n < 9$). Starting at $v(G)$, it tests each order below $9$ in turn, either finding a chain in every colouring (which proves $\TR(G) = \R(G)$) or finding an avoiding colouring and advancing. For targets reaching $n = 9$ (so $\R(G) \ge 9$), the catalogue check verifies that every colouring of $K_9$ containing a monochromatic $G$ also contains a chain ending in $G$; extending a monochromatic $G$ in $K_{\R(G)}$ to nine vertices then proves $\TR(G) = \R(G)$ even when $\R(G) > 9$.
+As an independent check, \texttt{five-edges.mjs}~\cite{TargetRamseyV3} handles $5K_2$ via~\cite[Theorem~1.5]{ChartrandZhang2026JCMCC} and processes every other five-edge target $G$ (each of which has at most nine vertices) directly against the $9$-vertex catalogue. Starting at $v(G)$ and stepping through orders below $9$, the program either exhibits a chain in every colouring (proving $\TR(G) = \R(G)$) or finds an avoiding colouring and advances. For targets reaching order $9$, the preceding step yields $\R(G) \ge 9$, and the catalogue check verifies that every colouring of $K_9$ containing a monochromatic $G$ also contains a chain with target $G$. Extending a monochromatic copy of $G$ in $K_{\R(G)}$ to nine vertices then gives $\TR(G) = \R(G)$, even when $\R(G) > 9$.
 \end{remark}
 
 \subsection{Uniqueness at \texorpdfstring{$(v,e) = (5,6)$}{(v,e) = (5,6)}}
@@ -237,24 +236,24 @@ Up to isomorphism, there are five isolate-free graphs with $5$ vertices and $6$ 
 \end{proposition}
 
 \begin{proof}
-Let $G$ be an isolate-free graph with $v(G) = 5$ and $e(G) = 6$. Any disconnected isolate-free graph on $5$ vertices has component sizes $3$ and $2$, hence at most $\binom{3}{2} + 1 = 4$ edges, so $G$ is connected. A spanning tree leaves two chords, giving at least two distinct cycles. If $G$ contains a $C_5$, its sixth edge is a chord creating a $C_4$. If $G$ is $C_4$-free, then every cycle in $G$ is a triangle; two triangles sharing an edge would form a $C_4$, so the two triangles must share exactly one vertex, using all $6$ edges and giving $G \cong B$. In every other case $G$ contains a $C_4$ and, by connectivity, the fifth vertex has a neighbour on it, so $G$ contains a spanning copy of the banner~$H_{\mathrm{ban}}$. (The count of five isomorphism classes is also checked by \texttt{uniqueness.mjs}~\cite{TargetRamseyV3}.)
+Let $G$ be an isolate-free graph with $v(G) = 5$ and $e(G) = 6$. Any disconnected isolate-free graph on $5$ vertices has component sizes $3$ and $2$, hence at most $\binom{3}{2} + 1 = 4$ edges, so $G$ is connected. A spanning tree leaves two additional edges, creating at least two distinct cycles. If $G$ contains a $C_5$, its sixth edge is a chord creating a $C_4$. If $G$ is $C_4$-free, then every cycle in $G$ must be a triangle; two triangles sharing an edge would form a $C_4$, so they must share a single vertex, using all $6$ edges and giving $G \cong B$. In every other case $G$ contains a $C_4$, and by connectivity the fifth vertex has a neighbour on it, so $G$ contains a spanning copy of the banner~$H_{\mathrm{ban}}$. The count of five isomorphism classes is also confirmed by \texttt{uniqueness.mjs}~\cite{TargetRamseyV3}.
 
-We next verify $\R(G) \ge 9$ for each of the four non-bowtie graphs~$G$:
+We next show $\R(G) \ge 9$ for all four non-bowtie graphs~$G$:
 \begin{itemize}
-  \item If $G$ is non-bipartite (three cases), the colouring of $K_8$ consisting of two blue copies of $K_4$ with all crossing edges red avoids $G$: the red graph $K_{4,4}$ is bipartite, while each blue component has order $4 < 5 = v(G)$. Hence $\R(G) \ge 9$.
-  \item If $G$ is bipartite, its five vertices must split as $2+3$ to accommodate six edges, forcing $G \cong K_{2,3}$. Identify $V(K_9)$ with $\mathbb{Z}_3 \times \mathbb{Z}_3$ and colour an edge red if its endpoints share a row or a column (the $3 \times 3$ rook graph), and blue otherwise. In the red graph, any two vertices in the same row or column have $1$ common neighbour, and any two in different rows and columns have $2$ common neighbours, so no red $K_{2,3}$ occurs. The invertible linear map $(x,y) \mapsto (x+y, x-y) \pmod 3$ exchanges the red and blue graphs, so no blue $K_{2,3}$ occurs either. Thus $\R(K_{2,3}) \ge 10 > 9$.
+  \item If $G$ is non-bipartite (three cases), consider the colouring of $K_8$ consisting of two blue copies of $K_4$ with all crossing edges red. The red graph $K_{4,4}$ is bipartite and avoids $G$, while each blue component has order $4 < 5 = v(G)$ and avoids the connected graph~$G$. Hence $\R(G) \ge 9$.
+  \item If $G$ is bipartite, its five vertices must split as $2+3$ to accommodate six edges, so $G \cong K_{2,3}$. Identify $V(K_9)$ with $\mathbb{Z}_3 \times \mathbb{Z}_3$ and colour an edge red if its endpoints share a row or column (the $3 \times 3$ rook graph), and blue otherwise. In the red graph, any two vertices in the same row or column have $1$ common neighbour, and any two in different rows and columns have $2$ common neighbours, so there is no red $K_{2,3}$. The invertible linear map $(x,y) \mapsto (x+y, x-y) \pmod 3$ maps pairs agreeing in one coordinate to pairs disagreeing in both, so the blue graph is isomorphic to the red graph and also avoids $K_{2,3}$. Thus $\R(K_{2,3}) \ge 10 > 9$.
 \end{itemize}
 
-Now let $G$ be any of the four non-bowtie graphs and fix a red--blue colouring of $K_{\R(G)}$. Choose a monochromatic copy $G_6 \cong G$. Since $G \not\cong K_5$, it has two non-adjacent vertices, so its remaining three vertices form a vertex cover $U$ of $G_6$ of size at most~$3$. Deleting $U$ from $K_{\R(G)}$ leaves a clique of order at least $\R(G) - 3 \ge 6$ containing no edge of $G_6$. Because $\TR(H_{\mathrm{ban}}) = 6$~\cite{ChartrandZhang2026BICA}, this clique contains a Ramsey chain $G_1,\dots,G_5$ with target $G_5 \cong H_{\mathrm{ban}}$, edge-disjoint from $G_6$. Since $H_{\mathrm{ban}} \subset G$, appending $G_6$ yields a Ramsey chain with target~$G$. Hence $\TR(G) = \R(G)$.
+Finally, let $G$ be any of the four non-bowtie graphs and fix a red--blue colouring of $K_{\R(G)}$. Take a monochromatic copy $G_6 \cong G$. Since $G$ is not $K_5$, it has two non-adjacent vertices, so its remaining three vertices form a vertex cover $U$ of $G_6$ of size at most~$3$. Deleting $U$ from $K_{\R(G)}$ leaves a clique of order at least $\R(G) - 3 \ge 6$ containing no edge of $G_6$. Because $\TR(H_{\mathrm{ban}}) = 6$~\cite{ChartrandZhang2026BICA}, this clique contains a Ramsey chain $G_1,\dots,G_5$ with target $G_5 \cong H_{\mathrm{ban}}$, edge-disjoint from $G_6$. Since $H_{\mathrm{ban}} \subset G$, appending $G_6$ yields a Ramsey chain with target~$G$, so $\TR(G) = \R(G)$.
 \end{proof}
 
-Combining Propositions~\ref{prop:bowtie-lower}, \ref{prop:bowtie-upper}, \ref{prop:five-edges}, and~\ref{prop:uniqueness} proves Theorem~\ref{thm:bowtie}.
+Combining Propositions~\ref{prop:bowtie-lower}, \ref{prop:bowtie-upper}, \ref{prop:five-edges}, and~\ref{prop:uniqueness} completes the proof of Theorem~\ref{thm:bowtie}.
 
 %======================================================================
 \section{The First Square Grid with a Target Ramsey Gap}
 \label{sec:grid}
 
-Let $\Gamma_t = P_t \boxprod P_t$ for $t \ge 2$. Since $\Gamma_2 \cong C_4$ has four edges, $\R(\Gamma_2) = \TR(\Gamma_2) = 6$~\cite{ChartrandZhang2026JCMCC}. To prove Theorem~\ref{thm:grid}, it remains to show $\R(\Gamma_3) = 12$ and $\TR(\Gamma_3) \ge 14$.
+Let $\Gamma_t = P_t \boxprod P_t$ for $t \ge 2$. For $t = 2$, $\Gamma_2 \cong C_4$ has four edges, so $\R(\Gamma_2) = \TR(\Gamma_2) = 6$~\cite{ChartrandZhang2026JCMCC}. To prove Theorem~\ref{thm:grid}, it remains to show $\R(\Gamma_3) = 12$ and $\TR(\Gamma_3) \ge 14$.
 
 \subsection{Lower bounds: \texorpdfstring{$\R(\Gamma_3) \ge 12$ and $\TR(\Gamma_3) \ge 14$}{R(Gamma\_3) >= 12 and TR(Gamma\_3) >= 14}}
 
@@ -264,12 +263,12 @@ The $3 \times 3$ square grid $\Gamma_3$ satisfies $\R(\Gamma_3) \ge 12$ and $\TR
 \end{proposition}
 
 \begin{proof}
-\emph{Ordinary Ramsey lower bound.} Partition $V(K_{11})$ into sets of sizes $8$ and $3$, colouring edges within each part blue and crossing edges red. The grid $\Gamma_3$ is connected and has $9$ vertices, so it fits in neither blue component ($K_8$ or $K_3$). Its bipartition classes have sizes $5$ and $4$, whereas the red graph is $K_{8,3}$ whose smaller class has size $3 < 4$, so $\Gamma_3$ cannot embed into the red graph either. Hence $\R(\Gamma_3) \ge 12$.
+\emph{Ordinary Ramsey lower bound.} Partition $V(K_{11})$ into sets of sizes $8$ and $3$. Colour edges within each part blue and edges between the parts red. The grid $\Gamma_3$ is connected and has $9$ vertices, so it cannot lie in either blue component ($K_8$ or $K_3$). Its bipartition classes have sizes $5$ and $4$, whereas the red graph is $K_{8,3}$, whose smaller class has size $3 < 4$; hence $\Gamma_3$ cannot embed into the red graph either. Therefore $\R(\Gamma_3) \ge 12$.
 
-\emph{Target Ramsey lower bound.} Since $e(\Gamma_3) = 12$, any Ramsey chain with target $\Gamma_3$ uses $1 + 2 + \dots + 12 = 78 = \binom{13}{2}$ edges. On $K_{13}$, fix one vertex $v_0$, colour all $12$ edges incident with $v_0$ red, and colour the remaining $\binom{12}{2} = 66$ edges blue. If this colouring contained a Ramsey chain $G_1,\dots,G_{12}$ with target $\Gamma_3$, every edge of $K_{13}$---and in particular all $12$ red edges---would be used. However, the red subgraph is the star $K_{1,12}$, so each red link $G_i$ is a star $K_{1,i}$. Since $G_i \hookrightarrow \Gamma_3$ and $\Delta(\Gamma_3) = 4$, each red link has size $i \le 4$. Because link sizes are distinct, the red links cover at most $1 + 2 + 3 + 4 = 10 < 12$ red edges, a contradiction. Hence $\TR(\Gamma_3) \ge 14$.
+\emph{Target Ramsey lower bound.} Since $e(\Gamma_3) = 12$, any Ramsey chain with target $\Gamma_3$ uses $1 + 2 + \dots + 12 = 78 = \binom{13}{2}$ edges. On $K_{13}$, choose a vertex $v_0$, colour all $12$ edges incident with $v_0$ red, and colour all remaining $\binom{12}{2} = 66$ edges blue. Suppose for contradiction that this colouring contains a Ramsey chain $G_1,\dots,G_{12}$ with target $\Gamma_3$. Every edge of $K_{13}$ must be used, so all $12$ red edges must be covered by the red links of the chain. Because the red subgraph is the star $K_{1,12}$, every red link $G_i$ is a star $K_{1,i}$. Since $G_i$ embeds into $\Gamma_3$ and $\Delta(\Gamma_3) = 4$, each red link has size $i \le 4$. As the link sizes are pairwise distinct, the red links cover at most $1 + 2 + 3 + 4 = 10 < 12$ red edges, a contradiction. Hence $\TR(\Gamma_3) \ge 14$.
 \end{proof}
 
-\subsection{Upper bound: \texorpdfstring{$\R(\Gamma_3) \le 12$}{R(Gamma\_3) <= 12} via two independent enumerations}
+\subsection{Upper bound: \texorpdfstring{$\R(\Gamma_3) \le 12$}{R(Gamma\_3) <= 12}}
 
 \begin{proposition}
 \label{prop:grid-upper}
@@ -277,11 +276,11 @@ Every red--blue colouring of $K_{12}$ contains a monochromatic copy of $\Gamma_3
 \end{proposition}
 
 \begin{proof}[Computational proof]
-Represent a red--blue colouring of $K_n$ by its red graph $G$, identifying colourings up to vertex permutation with colour names fixed. Let $\mathcal{F}_n$ denote the set of isomorphism classes of $n$-vertex graphs $G$ such that neither $G$ nor its complement $\overline{G}$ contains $\Gamma_3$ as a subgraph. Note that $\mathcal{F}_n$ is hereditary under vertex deletion. A standalone C++ enumerator computes $|\mathcal{F}_n|$ for all $n \le 12$ (Table~\ref{tab:grid-counts}; for $n \le 8$ every graph avoids the $9$-vertex grid), and an independent \texttt{nauty}-based enumerator checks all four orders $9 \le n \le 12$ where $\Gamma_3$ can occur~\cite{TargetRamseyV3}. In particular, $|\mathcal{F}_{12}| = 0$, so $\R(\Gamma_3) \le 12$.
+Represent a red--blue colouring of $K_n$ by its red graph $G$, with colour names fixed (so colourings are identified up to vertex permutation only, not complementation). Let $\mathcal{F}_n$ denote the set of isomorphism classes of $n$-vertex graphs $G$ such that neither $G$ nor its complement $\overline{G}$ contains $\Gamma_3$ as a subgraph. Note that $\mathcal{F}_n$ is hereditary: deleting any vertex from a graph in $\mathcal{F}_n$ yields a graph in $\mathcal{F}_{n-1}$. The standalone enumerator computes the counts in Table~\ref{tab:grid-counts} (where every graph on at most $8$ vertices trivially avoids the $9$-vertex grid), and a second implementation independently confirms the counts for $9 \le n \le 12$~\cite{TargetRamseyV3}. In particular, $|\mathcal{F}_{12}| = 0$, proving $\R(\Gamma_3) \le 12$.
 
 \begin{table}[!htbp]
 \centering
-\caption{Number of isomorphism classes of $n$-vertex red--blue colourings (colour names fixed) avoiding a monochromatic $3 \times 3$ grid $\Gamma_3$. Both enumerators independently confirm the counts for $9 \le n \le 12$.}
+\caption{Number of isomorphism classes of $n$-vertex red--blue colourings (colour names fixed) avoiding a monochromatic $3 \times 3$ grid $\Gamma_3$. Both enumerators independently verify the counts for $9 \le n \le 12$.}
 \label{tab:grid-counts}
 \begin{tabular}{@{}rrrrrrrrrrrr@{}}
 \toprule
@@ -293,66 +292,68 @@ $|\mathcal{F}_n|$ & $2$ & $4$ & $11$ & $34$ & $156$ & $1{,}044$ & $12{,}346$ & $
 \end{table}
 
 \paragraph{Method 1: Standalone minimum-red-degree extension (\texttt{square-grids/enumerate.cpp}).}
-Starting from $\mathcal{F}_1 = \{K_1\}$, the program builds $\mathcal{F}_n$ from $\mathcal{F}_{n-1}$ by adding a new vertex $z$ and testing all subsets $N \subseteq V(G)$ of red neighbours of $z$ for which $z$ has minimum red degree in $G' = G +_N z$.
+Starting from $\mathcal{F}_1 = \{K_1\}$, the program constructs $\mathcal{F}_n$ from $\mathcal{F}_{n-1}$ by adjoining a new vertex $z$ and testing all subsets $N \subseteq V(G)$ of red neighbours of $z$ for which $z$ attains the minimum red degree in $G' = G +_N z$.
 \begin{itemize}
-  \item \emph{Exhaustiveness:} Every $H \in \mathcal{F}_n$ has a vertex $v$ of minimum red degree; deleting $v$ gives $H - v \in \mathcal{F}_{n-1}$, isomorphic to a unique representative $G \in \mathcal{F}_{n-1}$, from which $H$ is recovered by testing all minimum-degree neighbourhoods $N$ of $z$.
-  \item \emph{Grid detection and witness pruning:} For each candidate $G'$, \texttt{GridFinder} searches for an injection $\phi : \{0,1,2\}^2 \to V(G')$ preserving all $12$ grid edges in $G'$ or $\overline{G'}$, and every witness $\phi$ is rechecked directly against Manhattan distance~$1$ on $\{0,1,2\}^2$. Because the parent $G$ avoids $\Gamma_3$, the new vertex $z$ must lie in $\phi(\{0,1,2\}^2)$, and only the edges incident with $z$ used by $\phi$ constrain its validity; every neighbourhood $N'$ agreeing with $N$ on those edges shares the same witness and is pruned.
-  \item \emph{Canonicalization and zero-survivor exit:} For $n \le 11$, survivors are deduplicated by canonical adjacency codes computed via ordered partition refinement, individualization, and twin pruning (swapping twins is an automorphism, so isomorphic graphs yield the same minimum leaf code, and each code is an actual adjacency matrix, so equal codes imply isomorphism). At $n = 12$, the program raises an error on any surviving extension before deduplication; it exits cleanly with $0$ survivors, which depends only on earlier orders retaining at least one representative per isomorphism class.
+  \item \emph{Exhaustiveness:} Every $H \in \mathcal{F}_n$ has a vertex $v$ of minimum red degree; deleting $v$ yields $H - v \in \mathcal{F}_{n-1}$, isomorphic to a unique representative $G \in \mathcal{F}_{n-1}$. Under that isomorphism, $H$ is recovered among the minimum-degree extensions of $G$.
+  \item \emph{Grid detection and witness pruning:} For each candidate $G'$, \texttt{GridFinder} searches for an injective map $\phi : \{0,1,2\}^2 \to V(G')$ preserving all $12$ grid edges in $G'$ or $\overline{G'}$, and rechecks every positive witness $\phi$ directly against Manhattan distance~$1$ on $\{0,1,2\}^2$. Because the parent $G$ avoids $\Gamma_3$, the new vertex $z$ must lie in $\phi(\{0,1,2\}^2)$. Only the edges incident with $z$ that are used by $\phi$ constrain its validity, so every other neighbourhood $N'$ agreeing with $N$ on those edges shares the same witness and is pruned.
+  \item \emph{Canonicalization and termination at $n=12$:} For $n \le 11$, surviving graphs are deduplicated by adjacency codes. Ordered partition refinement and the choice of cell for individualization are invariant under relabelling; the search branches over all choices in that cell (keeping one representative per class of interchangeable twins, whose swap is an automorphism), so isomorphic graphs produce the same set of leaf codes and the same minimum. Since each code encodes an adjacency matrix, equal codes imply isomorphism. At $n=12$ the program aborts with an error if any extension survives before deduplication; thus the clean exit with $0$ survivors depends only on earlier deduplication preserving at least one representative of each isomorphism class.
 \end{itemize}
 
 \paragraph{Method 2: \texttt{nauty} and Hall's condition.}
-Brendan McKay's \texttt{geng} (\texttt{nauty} 2.9.3~\cite{McKayPiperno2014}, verified against its pinned SHA-256 digest) generates unlabelled graphs by canonical augmentation~\cite{McKay1998}, calling a C pruning callback in \path{square-grids/grid_prune.c}. For $n \ge 9$, the callback tests for $\Gamma_3$ in $G$ and $\overline{G}$ via a second characterization: a graph contains $\Gamma_3$ if and only if there exist a centre vertex $h$, four distinct neighbours $a,b,c,d \in N(h)$, and one of the three cyclic orderings of $\{a,b,c,d\}$ (say $(a,b,c,d)$) such that the four common-neighbourhood sets
+Brendan McKay's \texttt{geng} (from \texttt{nauty} 2.9.3~\cite{McKayPiperno2014}, verified against its pinned SHA-256 digest) generates unlabelled graphs by canonical augmentation~\cite{McKay1998}, calling a custom C pruning callback in \path{square-grids/grid_prune.c}. For $n \ge 9$, the callback tests for $\Gamma_3$ in both $G$ and $\overline{G}$ via the following characterization: a graph contains $\Gamma_3$ if and only if there exist a centre vertex $h$, four distinct neighbours $a,b,c,d \in N(h)$, and one of the three cyclic orderings of $\{a,b,c,d\}$---say $(a,b,c,d)$---such that the four common-neighbourhood sets
 \[
   C_{ab} = N(a)\cap N(b)\cap R,\quad
   C_{bc} = N(b)\cap N(c)\cap R,\quad
   C_{cd} = N(c)\cap N(d)\cap R,\quad
   C_{da} = N(d)\cap N(a)\cap R
 \]
-(where $R = V \setminus \{h,a,b,c,d\}$) admit a system of distinct representatives (the four corners). By Hall's marriage theorem, this holds if and only if all $2^4 - 1 = 15$ nonempty subfamilies satisfy the union-size condition, which \texttt{four\_representatives} evaluates on bitmasks. Because containing a monochromatic $\Gamma_3$ is preserved under vertex addition, pruning is exact. Running \texttt{gridg} at $n = 9, 10, 11, 12$ reproduces the counts $71{,}790$, $55{,}158$, $4{,}518$, and $0$, and all $4{,}518$ eleven-vertex representatives are archived in \path{square-grids/critical11.g6}.
+(where $R = V \setminus \{h,a,b,c,d\}$) admit a system of distinct representatives (the four corners of the grid). By Hall's marriage theorem, this holds if and only if all $2^4 - 1 = 15$ nonempty subfamilies satisfy the union-size condition, which \texttt{four\_representatives} evaluates on bitmasks. Because containing a monochromatic $\Gamma_3$ is monotone under vertex addition, pruning is exact. Running \texttt{gridg} at $n = 9, 10, 11, 12$ reproduces and verifies the counts $71{,}790$, $55{,}158$, $4{,}518$, and $0$, and the release archives all $4{,}518$ eleven-vertex representatives in \texttt{square-grids/critical11.g6}.
 \end{proof}
 
 %======================================================================
 \section{Bounded-Degree Lower Bound and Asymptotic Corollaries}
 \label{sec:degree}
 
-We now generalize the cut colouring of Proposition~\ref{prop:grid-lowers} to arbitrary graphs of bounded maximum degree.
+We now generalize the star-cut argument of Proposition~\ref{prop:grid-lowers} to arbitrary graphs of bounded maximum degree.
 
 \begin{proof}[Proof of Theorem~\ref{thm:degree}]
-Let $G$ be an isolate-free graph with $m = e(G) \ge 1$ and $\Delta(G) \le D$ ($D \ge 1$). For any $n \ge \TR(G)$, restricting a colouring of $K_n$ to $\TR(G)$ vertices guarantees a Ramsey chain. Given an integer $0 \le r \le n$, choose a subset $U \subseteq V(K_n)$ of size~$r$, colour every edge meeting $U$ red, and colour all remaining edges (a clique on $V(K_n) \setminus U$ of order $n-r$) blue.
+Let $G$ be an isolate-free graph with $m = e(G) \ge 1$ and $\Delta(G) \le D$ ($D \ge 1$). Fix any integer $n \ge \TR(G)$ and any integer $r$ with $0 \le r \le n$. Choose a subset $U \subseteq V(K_n)$ of size~$r$, colour every edge incident with at least one vertex of $U$ red, and colour all remaining edges (forming a clique of order $n-r$ on $V(K_n) \setminus U$) blue.
 
-This colouring contains a Ramsey chain $G_1,\dots,G_m$ with target $G$, using $m(m+1)/2$ distinct edges in links of distinct sizes $1,\dots,m$. Every red link $G_i$ embeds into $G$, so $\Delta(G_i) \le D$, and every edge of $G_i$ has at least one endpoint in $U$. Summing degrees over $U \cap V(G_i)$ gives
+Because $n \ge \TR(G)$, this colouring contains a Ramsey chain $G_1,\dots,G_m$ with target $G$, using $m(m+1)/2$ distinct edges in links of sizes $1,\dots,m$. Every red link $G_i$ embeds into $G$, so $\Delta(G_i) \le D$, and every edge of $G_i$ has at least one endpoint in $U$. Summing degrees in $G_i$ over $U \cap V(G_i)$ yields
 \[
   e(G_i) \le \sum_{u \in U \cap V(G_i)} d_{G_i}(u) \le Dr.
 \]
-(More sharply, $Dr$ may be replaced by the maximum number of edges of $G$ incident with a set of at most $r$ vertices.) Since the red links have distinct sizes in $\{1,\dots,Dr\}$, they use at most $\sum_{j=1}^{Dr} j = Dr(Dr+1)/2$ edges. The blue links are pairwise edge-disjoint subgraphs of the blue $K_{n-r}$, so they use at most $\binom{n-r}{2} = (n-r)(n-r-1)/2$ edges. Adding both bounds and multiplying by~$2$ gives, for every integer $0 \le r \le n$,
+(More sharply, $Dr$ may be replaced by the maximum number of edges of $G$ incident with a set of at most $r$ vertices.) Since the red links have pairwise distinct sizes in $\{1,\dots,Dr\}$, they contain at most $\sum_{j=1}^{Dr} j = Dr(Dr+1)/2$ edges in total. The blue links are pairwise edge-disjoint subgraphs of the blue $K_{n-r}$, so they use at most $\binom{n-r}{2} = (n-r)(n-r-1)/2$ edges. Summing both bounds and multiplying by~$2$ gives, for every integer $0 \le r \le n$,
 \begin{equation}
 \label{eq:capacity}
   m(m+1) \le (n-r)(n-r-1) + Dr(Dr+1).
 \end{equation}
 
-Now take $n = \TR(G)$ and set $q = D^2 + 1$. Write $n = qr + s$ with $r = \lfloor n/q \rfloor \in [0,n]$ and $0 \le s < q$. Direct expansion yields the identity
+Now take $n = \TR(G)$ and set $q = D^2 + 1$. Write $n = qr + s$ with $r = \lfloor n/q \rfloor \in [0,n]$ and $0 \le s < q$. Direct expansion gives the identity
 \begin{equation}
 \label{eq:identity}
   D^2 n^2 - q\bigl[(n-r)(n-r-1) + Dr(Dr+1)\bigr] = qD(D-1)r + s(q-s).
 \end{equation}
-Since $D \ge 1$, $r \ge 0$, and $0 \le s < q$, both terms on the right-hand side of~\eqref{eq:identity} are nonnegative. Combining~\eqref{eq:capacity} and~\eqref{eq:identity} gives
+Since $D \ge 1$, $r \ge 0$, and $0 \le s < q$, both terms on the right-hand side of~\eqref{eq:identity} are nonnegative. Combining~\eqref{eq:capacity} and~\eqref{eq:identity} yields
 \[
   (D^2+1)m(m+1) = qm(m+1) \le q\bigl[(n-r)(n-r-1) + Dr(Dr+1)\bigr] \le D^2 n^2 = D^2 \TR(G)^2. \qedhere
 \]
 \end{proof}
 
-For small targets, testing a specific cut in~\eqref{eq:capacity} can be sharper than~\eqref{eq:deg-bound}. If $\TR(\Gamma_3) \le 13$, then~\eqref{eq:capacity} at $(m,D,n,r) = (12,4,13,1)$ gives $156 \le 132 + 20 = 152$, a contradiction, yielding $\TR(\Gamma_3) \ge 14$, whereas~\eqref{eq:deg-bound} gives only $\TR(\Gamma_3) \ge 13$.
+\begin{remark}
+For small targets, choosing $r$ directly in~\eqref{eq:capacity} can beat~\eqref{eq:deg-bound}. For $\Gamma_3$ ($m=12$, $D=4$), testing $n=13$ and $r=1$ in~\eqref{eq:capacity} gives $156 \le 132 + 20 = 152$, recovering $\TR(\Gamma_3) \ge 14$, whereas~\eqref{eq:deg-bound} yields only $\TR(\Gamma_3) \ge 13$.
+\end{remark}
 
 \begin{proof}[Proof of Corollary~\ref{cor:ladders-grids}]
-Mota, S\'ark\"ozy, Schacht, and Taraz~\cite[Corollary~1.4]{MotaSarkozySchachtTaraz2015} proved that $\R(P_a \boxprod P_b) = (3/2 + o(1))ab$ as $ab \to \infty$, including fixed $a$; we use only the upper bound. For fixed $d \ge 2$, the bipartition classes of $P_t^{\boxprod d}$ differ in size by at most~$1$, its maximum degree is $2d$, and lexicographic vertex ordering gives bandwidth at most $t^{d-1} = o(t^d)$, so~\cite[Theorem~1.2]{MotaSarkozySchachtTaraz2015} yields $\R(\Gamma_{d,t}) \le (3/2 + o(1))t^d$~\cite[eq.~(5)]{Lecomte2026}.
+Mota, S\'ark\"ozy, Schacht, and Taraz~\cite[Corollary~1.4]{MotaSarkozySchachtTaraz2015} proved that the $2$-colour Ramsey number of the $a \times b$ grid $G_{a,b} = P_a \boxprod P_b$ satisfies $\R(G_{a,b}) = (3/2 + o(1))ab$ as $ab \to \infty$, including when $a$ is fixed; only the upper bound is needed below. Likewise, for fixed $d \ge 2$, the $d$-dimensional grid $\Gamma_{d,t} = P_t^{\boxprod d}$ is bipartite with colour classes differing in size by at most~$1$, has maximum degree at most $2d$, and admits a lexicographic ordering of bandwidth at most $t^{d-1} = o(t^d)$, so~\cite[Theorem~1.2]{MotaSarkozySchachtTaraz2015} (cf.~\cite[eq.~(5)]{Lecomte2026}) gives $\R(\Gamma_{d,t}) \le (3/2 + o(1))t^d$.
 
 \begin{enumerate}
-  \item For the two-row ladder $L_t = P_2 \boxprod P_t$ ($t \ge 3$), we have $v(L_t) = 2t$, $m = e(L_t) = 3t - 2$, and $\Delta(L_t) = 3$. Theorem~\ref{thm:degree} with $D = 3$ gives
+  \item For the two-row ladder $L_t = P_2 \boxprod P_t$ ($t \ge 3$), we have $v(L_t) = 2t$, $m = e(L_t) = 3t - 2$, and $\Delta(L_t) = 3$. Applying Theorem~\ref{thm:degree} with $D = 3$ gives
   \[
     \TR(L_t) \ge \frac{\sqrt{10}}{3}\sqrt{(3t-2)(3t-1)} = \bigl(\sqrt{10} + o(1)\bigr)t.
   \]
-  Meanwhile,~\cite[Corollary~1.4]{MotaSarkozySchachtTaraz2015} with $a = 2$ and $b = t \to \infty$ gives $\R(L_t) = (3 + o(1))t$. Hence $\liminf_{t\to\infty} \TR(L_t)/\R(L_t) \ge \sqrt{10}/3 \approx 1.0541 > 1$. (The edge-counting bound alone gives only $\TR(L_t) \ge 3t - 1$, yielding limiting ratio at least~$1$.)
-  \item For $\Gamma_t = P_t \boxprod P_t$, we have $m = 2t(t-1)$ and $D = 4$, so Theorem~\ref{thm:degree} gives $\TR(\Gamma_t) \ge (\sqrt{17}/2 - o(1))t^2$. Dividing by $\R(\Gamma_t) = (3/2 + o(1))t^2$ yields
+  Meanwhile,~\cite[Corollary~1.4]{MotaSarkozySchachtTaraz2015} with $a=2$ and $b=t \to \infty$ gives $\R(L_t) = (3 + o(1))t$. Hence $\liminf_{t\to\infty} \TR(L_t)/\R(L_t) \ge \sqrt{10}/3 \approx 1.0541 > 1$. (By contrast, the edge-counting bound alone gives only $\TR(L_t) \ge 3t-1$, yielding a limiting ratio of at least~$1$.)
+  \item For the square grid $\Gamma_t = P_t \boxprod P_t$, we have $m = 2t(t-1)$ and $D = 4$, so Theorem~\ref{thm:degree} gives $\TR(\Gamma_t) \ge (\sqrt{17}/2 - o(1))t^2$. Dividing by $\R(\Gamma_t) = (3/2 + o(1))t^2$ yields
   \[
     \liminf_{t\to\infty} \frac{\TR(\Gamma_t)}{\R(\Gamma_t)} \ge \frac{\sqrt{17}}{3} \approx 1.3744 > \frac{4}{3}.
   \]
@@ -361,25 +362,25 @@ Mota, S\'ark\"ozy, Schacht, and Taraz~\cite[Corollary~1.4]{MotaSarkozySchachtTar
 \end{proof}
 
 %======================================================================
-\section{Formal Verification, Reproducibility, and Acknowledgments}
+\section{Formal Verification, Reproducibility, and Disclosures}
 \label{sec:repro}
 
-\subsection{Scope of Lean~4.19.0 formalizations}
+\subsection{Scope of Lean~4.19.0 formalization}
 
-All Lean files in~\cite{TargetRamseyV3} target Lean~4.19.0 using only the standard library (no \texttt{mathlib}) and depend solely on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. We record below what is proved inside Lean and what is checked externally:
-\begin{itemize}
-  \item \texttt{formal/Bowtie.lean} (\texttt{no\_disjoint\_bowtie\_and\_deletion}): quantifies over all injective placements $f, g : \mathrm{Fin}\,5 \to \mathrm{Fin}\,9$, all deletion indices $d : \mathrm{Fin}\,6$, and both colours for each copy in the $5+4$ colouring of $K_9$, proving that the $6+5$ edges cannot be pairwise distinct. This formalizes Proposition~\ref{prop:bowtie-lower}.
-  \item \path{HostProof.lean} and \path{HostCertificate.lean} (in \path{five-edge-certificates/upper-formal/}): the theorem \texttt{forcesTriangleWithTail} quantifies over all functions $\mathrm{colour} : \mathrm{Edge} \to \mathrm{Bool}$ and proves by kernel reduction (\texttt{decide}) over a $3{,}938$-leaf decision tree that $K_9 - 2K_2$ contains a monochromatic copy of~$T$. This formalizes Lemma~\ref{lem:host-T}; the remainder of Proposition~\ref{prop:bowtie-upper} is the edge-count argument in Section~\ref{sec:bowtie}.
-  \item \path{formal/DegreeBound.lean} (theorems \path{capacity}, \path{identity}, \path{degree_lower_bound}, and \path{grid13_obstruction}): formalizes~\eqref{eq:capacity}, \eqref{eq:identity}, \eqref{eq:deg-bound}, and the nonexistence of a packing for $(m,D,r,b) = (12,4,1,12)$ in a packing model (\texttt{structure Packing}) where each red link has one bucket of size at most $D$ per distinguished vertex, red-link sizes are distinct, blue edges lie in the complementary clique, and the total edge count is $m(m+1)/2$. Assigning each red edge to one of its endpoints in $U$ produces such a packing from any Ramsey chain; that translation is done outside Lean.
-  \item \texttt{formal/FixedProfile.lean}: rules out a universal prescribed two-edge link on $K_{m+1}$ for $m \ge 3$, which together with the edge count gives the $m+2$ lower bound for prescribed profiles.
+All Lean files in the archived release~\cite{TargetRamseyV3} target Lean~4.19.0 using only the standard library (no \texttt{mathlib}) and depend solely on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The formalization covers the following components:
+\begin{itemize}\sloppy
+  \item \texttt{formal/Bowtie.lean} (\texttt{no\_disjoint\_bowtie\_and\_deletion}): quantifies over all injective placements $f, g : \mathrm{Fin}\,5 \to \mathrm{Fin}\,9$, all edge-deletion indices $d : \mathrm{Fin}\,6$, and both colours for each copy in the $5+4$ colouring of $K_9$, proving that the $6+5$ edges cannot be pairwise distinct. This formally verifies Proposition~\ref{prop:bowtie-lower}.
+  \item \texttt{HostProof.lean} and \texttt{HostCertificate.lean}: verify Lemma~\ref{lem:host-T}; the theorem \texttt{forcesTriangleWithTail} quantifies over all functions $\mathrm{colour} : \mathrm{Edge} \to \mathrm{Bool}$ and proves by kernel reduction (\texttt{decide}) over a $3{,}938$-leaf decision tree that $K_9 - 2K_2$ contains a monochromatic copy of~$T$. The remaining steps of Proposition~\ref{prop:bowtie-upper} are the edge-count arguments in Section~\ref{sec:bowtie}.
+  \item \texttt{formal/DegreeBound.lean}: formally verifies~\eqref{eq:capacity}, \eqref{eq:identity}, \eqref{eq:deg-bound}, and the obstruction at $(m,D,r,b) = (12,4,1,12)$ (theorems \texttt{capacity}, \texttt{identity}, \texttt{degree\_lower\_bound}, \texttt{grid13\_obstruction}) within a packing model (\texttt{structure Packing}) in which each red link has one bucket per distinguished vertex of size at most $D$, red-link sizes are distinct, blue edges lie in the complementary clique, and the total edge count is $m(m+1)/2$. Passing from a Ramsey chain to such a packing (by assigning each red edge to one of its endpoints in $U$) is carried out mathematically outside Lean.
+  \item \texttt{formal/FixedProfile.lean}: an auxiliary formalization included in the release, showing that no prescribed two-edge link works universally on $K_{m+1}$ when $m \ge 3$ (which, together with edge counting for smaller orders, gives $\TR(\mathcal{H}) \ge m+2$ for every prescribed profile $\mathcal{H}$ of length $m \ge 3$).
 \end{itemize}
-The exhaustive graph enumerations for $\R(\Gamma_3) = 12$ (Proposition~\ref{prop:grid-upper}) and the $24$ residual-host checks for five-edge minimality (Proposition~\ref{prop:five-edges}) are verified by standalone public programs rather than inside Lean.
+The exhaustive enumerations for $\R(\Gamma_3) = 12$ (Proposition~\ref{prop:grid-upper}) and the $24$ residual-host checks for five-edge minimality (Proposition~\ref{prop:five-edges}) are verified by standalone public programs rather than inside Lean.
 
 \subsection{Code, data availability, and reproduction commands}
 
-All source code, certificates, critical-graph data, and Lean proofs are archived on Zenodo and hosted on GitHub under release \texttt{v3.0.0}~\cite{TargetRamseyV3} (DOI: \href{https://doi.org/10.5281/zenodo.24687470}{\texttt{10.5281/zenodo.24687470}}, repository: \url{https://github.com/Crazykimwipe/target-ramsey-counterexamples}). Earlier versioned releases for the six-vertex ladder (\texttt{v1.0.0}~\cite{TargetRamseyV1}, DOI: \texttt{10.5281/zenodo.24684735}) and the bowtie (\texttt{v2.1.0}~\cite{TargetRamseyV21}, DOI: \texttt{10.5281/zenodo.24686238}) remain archived separately. Public continuous-integration logs for \texttt{v3.0.0} are linked in the release notes.
+All source code, certificates, critical-graph data, and Lean proofs are archived on Zenodo and hosted on GitHub under release \texttt{v3.0.0}~\cite{TargetRamseyV3} (DOI: \href{https://doi.org/10.5281/zenodo.24687470}{\texttt{10.5281/zenodo.24687470}}, repository: \url{https://github.com/Crazykimwipe/target-ramsey-counterexamples}). Earlier versioned releases for the six-vertex ladder (\texttt{v1.0.0}~\cite{TargetRamseyV1}, DOI: \texttt{10.5281/zenodo.24684735}) and the bowtie (\texttt{v2.1.0}~\cite{TargetRamseyV21}, DOI: \texttt{10.5281/zenodo.24686238}) remain archived separately. Public continuous-integration logs for \texttt{v3.0.0} are linked in the repository release notes.
 
-With Node.js, a C++17 compiler, and Lean~4.19.0 installed, all standalone checks below run offline; \texttt{check-nauty.sh} downloads the pinned \texttt{nauty} source archive before building the second enumerator.
+With Node.js, a C++17 compiler, and Lean~4.19.0 installed, the standalone checks below run offline; \texttt{check-nauty.sh} downloads the pinned \texttt{nauty} source archive before building the second enumerator.
 \begin{center}
 \small
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.50\linewidth}X@{}}
@@ -398,18 +399,18 @@ Command (from repository root unless noted) & Verified output / role \\
 \end{tabularx}
 \end{center}
 
-For the optional catalogue checks, download McKay's \href{https://users.cecs.anu.edu.au/~bdm/data/graph9.g6}{\texttt{graph9.g6}} to the repository root (the release README records its SHA-256 digest) and run:
+For the optional catalogue checks, download McKay's \href{https://users.cecs.anu.edu.au/~bdm/data/graph9.g6}{\texttt{graph9.g6}} to the repository root (its SHA-256 digest is listed in the repository \texttt{README.md}) and run:
 \begin{verbatim}
 node catalogue.mjs graph9.g6
 node bowtie.mjs graph9.g6
 node five-edges.mjs graph9.g6
 \end{verbatim}
 
-\subsection{Attribution and acknowledgments}
+\subsection{Prior work and AI assistance disclosure}
 
-The existence of connected counterexamples to $\TR(G) = \R(G)$ and the eventual separation for large square grids are due to Lecomte~\cite{Lecomte2026}; $\R(B) = 9$ was already included in Burr's six-edge classification~\cite{Burr1983} and also follows from Lin and Li's fan theorem~\cite{LinLi2009}; and equality for targets of at most four edges, $K_4$, $5K_2$, and the banner is due to Chartrand and Zhang~\cite{ChartrandZhang2026BICA,ChartrandZhang2026JCMCC}. To our knowledge (based on a literature check through December~2026 covering target Ramsey numbers, fans, square grids, and generalized Jahangir graphs), Theorems~\ref{thm:bowtie}--\ref{thm:degree} and Corollary~\ref{cor:ladders-grids} have not appeared previously.
+The existence of connected counterexamples to $\TR(G) = \R(G)$ and the eventual separation for large square grids are due to Lecomte~\cite{Lecomte2026}; the ordinary Ramsey value $\R(B)=9$ was established by Burr~\cite{Burr1983} and also follows from Lin and Li's fan theorem~\cite{LinLi2009}; and equality for targets of at most four edges, $K_4$, $5K_2$, and the banner is due to Chartrand and Zhang~\cite{ChartrandZhang2026BICA,ChartrandZhang2026JCMCC}. To the author's knowledge, the finite minimality results (Theorems~\ref{thm:bowtie} and~\ref{thm:grid}) and the bounded-degree lower bound and its corollaries (Theorem~\ref{thm:degree} and Corollary~\ref{cor:ladders-grids}) are new.
 
-\textbf{Acknowledgments and AI assistance.} Naoki Yoshida (GitHub handle \texttt{Crazykimwipe}) directed the project and published the accompanying code and formalizations. Claude Code (Opus~5.5) proposed studying the six-vertex ladder and the banner. OpenAI Codex contributed to finding the bowtie obstruction, developing the minimality and grid proofs, implementing the verification programs and Lean~4.19.0 formalizations, and revising the manuscript. Neon assisted with drafting, checking primary sources, and typesetting, Claude Sonnet~5.5 reviewed an earlier draft, and Gemini assisted with final copyediting.
+\textbf{AI assistance disclosure.} Naoki Yoshida (GitHub handle \texttt{Crazykimwipe}) directed the project, verified the results, and published the code and data. AI coding and writing assistants (Claude Code / Claude and OpenAI Codex) assisted in exploring constructions, developing the proofs and verification programs, formalizing parts of the argument in Lean~4.19.0, and drafting and editing the manuscript.
 
 \bibliographystyle{plain}
 \bibliography{references}
