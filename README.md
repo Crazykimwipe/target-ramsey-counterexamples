@@ -1,5 +1,7 @@
 # Smallest counterexamples for target Ramsey numbers
 
+[Paper (PDF)](paper.pdf) · [Review with Gemini](REVIEW.md)
+
 **The bowtie has ordinary Ramsey number 9 and target Ramsey number 10. Every graph with fewer than five vertices or fewer than six edges has equal ordinary and target Ramsey numbers. The bowtie is the unique counterexample with five vertices and six edges, up to isomorphism.**
 
 **Among square grids, the first gap occurs at 3×3.** On twelve vertices every red–blue colouring contains a monochromatic 3×3 grid. On thirteen vertices a chain ending in that grid can still fail. Two independent enumerations prove the ordinary threshold of twelve. The degree argument also gives an eventual gap for the whole family of two-row ladders. [Grid proof and reproducible code](square-grids/) · [格子の日本語版](square-grids/README.ja.md)

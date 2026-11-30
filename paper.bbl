@@ -1,0 +1,97 @@
+\begin{thebibliography}{10}
+
+\bibitem{Burr1983}
+S.~A. Burr.
+\newblock Diagonal {R}amsey numbers for small graphs.
+\newblock {\em Journal of Graph Theory}, 7(1):57--69, 1983.
+\newblock DOI:
+  \href{https://doi.org/10.1002/jgt.3190070108}{10.1002/jgt.3190070108}.
+
+\bibitem{ChartrandZhang2026BICA}
+Gary Chartrand and Ping Zhang.
+\newblock Are there greater expectations for diagonal {R}amsey numbers?
+\newblock {\em Bulletin of the Institute of Combinatorics and its
+  Applications}, 107:26--31, 2026.
+\newblock
+  \url{https://bica.the-ica.org/Volumes/107/Reprints/Problem_1-Reprint.pdf}.
+
+\bibitem{ChartrandZhang2026JCMCC}
+Gary Chartrand and Ping Zhang.
+\newblock Target {R}amsey numbers in graphs.
+\newblock {\em Journal of Combinatorial Mathematics and Combinatorial
+  Computing}, 131:353--371, 2026.
+\newblock DOI:
+  \href{https://doi.org/10.61091/jcmcc131-17}{10.61091/jcmcc131-17}.
+
+\bibitem{TargetRamseyV21}
+{Crazykimwipe}.
+\newblock A smallest counterexample for target {R}amsey numbers.
+\newblock Zenodo, DOI:
+  \href{https://doi.org/10.5281/zenodo.24686238}{10.5281/zenodo.24686238},
+  2026.
+\newblock GitHub release \texttt{v2.1.0}:
+  \url{https://github.com/Crazykimwipe/target-ramsey-counterexamples/releases/tag/v2.1.0}.
+
+\bibitem{TargetRamseyV3}
+{Crazykimwipe}.
+\newblock Smallest counterexamples for target {R}amsey numbers: the bowtie and
+  the square grid.
+\newblock Zenodo, DOI:
+  \href{https://doi.org/10.5281/zenodo.24687470}{10.5281/zenodo.24687470},
+  2026.
+\newblock GitHub release \texttt{v3.0.0}:
+  \url{https://github.com/Crazykimwipe/target-ramsey-counterexamples/releases/tag/v3.0.0}.
+
+\bibitem{TargetRamseyV1}
+{Crazykimwipe}.
+\newblock The target {R}amsey number of the six-vertex ladder.
+\newblock Zenodo, DOI:
+  \href{https://doi.org/10.5281/zenodo.24684735}{10.5281/zenodo.24684735},
+  2026.
+\newblock GitHub release \texttt{v1.0.0}:
+  \url{https://github.com/Crazykimwipe/target-ramsey-counterexamples/releases/tag/v1.0.0}.
+
+\bibitem{ErdosGallai1959}
+Paul Erd{\H{o}}s and Tibor Gallai.
+\newblock On maximal paths and circuits of graphs.
+\newblock {\em Acta Mathematica Academiae Scientiarum Hungaricae}, 10:337--356,
+  1959.
+\newblock DOI: \href{https://doi.org/10.1007/BF02024498}{10.1007/BF02024498}.
+
+\bibitem{Lecomte2026}
+Guillaume Lecomte.
+\newblock Connected counterexamples for target {R}amsey numbers.
+\newblock arXiv preprint
+  \href{https://arxiv.org/abs/2608.06446}{arXiv:2608.06446v1} [math.CO], 2026.
+
+\bibitem{LinLi2009}
+Qizhong Lin and Yusheng Li.
+\newblock On {R}amsey numbers of fans.
+\newblock {\em Discrete Applied Mathematics}, 157(1):191--194, 2009.
+\newblock DOI:
+  \href{https://doi.org/10.1016/j.dam.2008.05.004}{10.1016/j.dam.2008.05.004}.
+
+\bibitem{McKay1998}
+Brendan~D. McKay.
+\newblock Isomorph-free exhaustive generation.
+\newblock {\em Journal of Algorithms}, 26(2):306--324, 1998.
+\newblock DOI:
+  \href{https://doi.org/10.1006/jagm.1997.0898}{10.1006/jagm.1997.0898}.
+
+\bibitem{McKayPiperno2014}
+Brendan~D. McKay and Adolfo Piperno.
+\newblock Practical graph isomorphism, {II}.
+\newblock {\em Journal of Symbolic Computation}, 60:94--112, 2014.
+\newblock DOI:
+  \href{https://doi.org/10.1016/j.jsc.2013.09.003}{10.1016/j.jsc.2013.09.003}.
+
+\bibitem{MotaSarkozySchachtTaraz2015}
+Guilherme~Oliveira Mota, G{\'a}bor~N. S{\'a}rk{\"o}zy, Mathias Schacht, and
+  Anusch Taraz.
+\newblock Ramsey numbers for bipartite graphs with small bandwidth.
+\newblock {\em European Journal of Combinatorics}, 48:165--176, 2015.
+\newblock DOI:
+  \href{https://doi.org/10.1016/j.ejc.2015.02.018}{10.1016/j.ejc.2015.02.018};
+  \href{https://arxiv.org/abs/1602.05972}{arXiv:1602.05972}.
+
+\end{thebibliography}
