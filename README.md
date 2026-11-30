@@ -1,5 +1,7 @@
 # Smallest counterexamples for target Ramsey numbers
 
+The manuscript includes the bowtie theorem, the first square-grid gap, and the bounded-degree bounds. The six-vertex ladder calculation and the auxiliary fixed-profile obstruction have separate proofs in this repository. The repository also supplies the verification code and certificates cited in the paper. [PDF](paper.pdf) | [TeX](paper.tex)
+
 [Paper (PDF)](paper.pdf) · [Review with Gemini](REVIEW.md)
 
 **The bowtie has ordinary Ramsey number 9 and target Ramsey number 10. Every graph with fewer than five vertices or fewer than six edges has equal ordinary and target Ramsey numbers. The bowtie is the unique counterexample with five vertices and six edges, up to isomorphism.**
