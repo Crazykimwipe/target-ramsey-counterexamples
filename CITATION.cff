@@ -1,9 +1,12 @@
 cff-version: 1.2.0
-message: "Use the DOI below to cite the archived v3.0.0 verification artifacts. Cite the revised manuscript using its GitHub permalink."
-title: "Smallest counterexamples for target Ramsey numbers: the bowtie and the square grid"
+message: "Please cite this version of the preprint."
+title: "Target Ramsey Numbers: Smallest Counterexamples and Two-Row Ladders"
+type: article
 authors:
-  - name: Crazykimwipe
-version: 3.0.0
-doi: 10.5281/zenodo.24687470
-date-released: 2026-11-30
-repository-code: "https://github.com/Crazykimwipe/target-ramsey-counterexamples"
+  - family-names: Yoshida
+    given-names: Naoki
+    affiliation: Kyushu Institute of Technology
+    orcid: https://orcid.org/0009-0004-1743-1701
+version: 4.0.0
+date-released: 2026-12-03
+repository-code: https://github.com/Crazykimwipe/target-ramsey-counterexamples

@@ -1,13 +1,16 @@
 {
-  "title": "Smallest counterexamples for target Ramsey numbers: the bowtie and the square grid",
-  "description": "The first square grid with a strict gap is the three-by-three grid. Its ordinary diagonal Ramsey number is 12 and its target Ramsey number is at least 14. Two exhaustive enumerations, a general degree bound and its ladder consequences accompany the earlier bowtie minimality proof.",
+  "title": "Target Ramsey Numbers: Smallest Counterexamples and Two-Row Ladders",
+  "description": "The minimum bowtie counterexample, the first square grid with a strict gap, and the sharp asymptotic target Ramsey number of two-row ladders.",
   "creators": [
     {
-      "name": "Crazykimwipe"
+      "name": "Yoshida, Naoki",
+      "orcid": "0009-0004-1743-1701",
+      "affiliation": "Kyushu Institute of Technology"
     }
   ],
-  "version": "3.0.0",
-  "upload_type": "software",
+  "version": "4.0.0",
+  "upload_type": "publication",
   "access_right": "open",
-  "license": "other-closed"
+  "license": "other-closed",
+  "publication_type": "preprint"
 }

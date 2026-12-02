@@ -1,6 +1,6 @@
-# Smallest counterexamples for target Ramsey numbers
+# Target Ramsey Numbers: Smallest Counterexamples and Two-Row Ladders
 
-The manuscript includes the bowtie theorem, the first square-grid gap, and the bounded-degree bounds. The six-vertex ladder calculation and the auxiliary fixed-profile obstruction have separate proofs in this repository. The repository also supplies the verification code and certificates cited in the paper. [PDF](paper.pdf) | [TeX](paper.tex)
+The bowtie attains the minimum order and size of a counterexample. The first square grid with a strict gap is the three-by-three grid. For two-row ladders with t columns, the target Ramsey number divided by t tends to the square root of ten. The two interval verifiers for the upper bound are in [ladder](ladder/).
 
 [Paper (PDF)](paper.pdf) · [Review with Gemini](REVIEW.md)
 

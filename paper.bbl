@@ -1,5 +1,16 @@
 \begin{thebibliography}{10}
 
+\bibitem{bkll}
+József Balogh, Alexandr Kostochka, Mikhail Lavrov, and Xujun Liu.
+\newblock Monochromatic paths and cycles in 2-edge-colored graphs with large
+  minimum degree.
+\newblock \href{https://arxiv.org/abs/1906.02854}{arXiv:1906.02854}, 2021.
+
+\bibitem{bktw}
+Julia B{\"o}ttcher, Yoshiharu Kohayakawa, Anusch Taraz, and Andreas W{\"u}rfl.
+\newblock An extension of the blow-up lemma to arrangeable graphs.
+\newblock \href{https://arxiv.org/abs/1305.2059}{arXiv:1305.2059}, 2013.
+
 \bibitem{Burr1983}
 S.~A. Burr.
 \newblock Diagonal {R}amsey numbers for small graphs.
@@ -22,6 +33,11 @@ Gary Chartrand and Ping Zhang.
   Computing}, 131:353--371, 2026.
 \newblock DOI:
   \href{https://doi.org/10.61091/jcmcc131-17}{10.61091/jcmcc131-17}.
+
+\bibitem{egj}
+Stefan Ehard, Stefan Glock, and Felix Joos.
+\newblock Pseudorandom hypergraph matchings.
+\newblock \href{https://arxiv.org/abs/1907.09946}{arXiv:1907.09946}, 2019.
 
 \bibitem{ErdosGallai1959}
 Paul Erd{\H{o}}s and Tibor Gallai.
